@@ -863,3 +863,225 @@
   .lead-award__shot:hover img, .lead-close__shot:hover img{ transform:none; }
   .lead-year__mark::after{ transition:none; }
 }
+
+
+/* ===========================================================================
+   LEADERSHIP & CULTURE — the 6 Nov 2026 cut-back page
+   ========================================================================= */
+
+/* The heading, sized to match Work, Strategy and Leadership rather than the
+   other two-word heroes, the same way the Fun Stuff page is. Scoped by the
+   stylesheet: leadership.css is loaded by this page and the Leadership index
+   alone, and after components.css. */
+.page-hero__title {
+  line-height: 0.98;
+  font-size: clamp(2.4rem, 1rem + 5.2vw, 4.75rem);
+}
+
+/* The years run on as one line rather than stacking as a table: six entries
+   of four or five words each stack into a column of stubs, and the point is
+   that it reads as one run of time. */
+.page-hero__tagline { max-width: min(100%, 58rem); }
+
+.lt-year {
+  font-family: var(--font-label);
+  font-size: .8em;
+  letter-spacing: var(--track-label);
+  font-weight: var(--weight-emphasis);
+  color: var(--i, var(--text-tertiary));
+  margin-inline-end: .1em;
+}
+
+/* ---- The product lines ------------------------------------------------- */
+
+.lt-lines { display: grid; gap: var(--step-4); min-inline-size: 0; }
+.lt-lines__k { margin: 0; color: var(--accent-light); }
+
+.lt-lines__l {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--step-3);
+  font-size: var(--text-lg);
+  color: var(--text-primary);
+}
+
+@media (min-width: 56rem) {
+  .lt-lines__l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--step-4) var(--step-10); }
+}
+
+/* A rule per line, so four names do not read as a paragraph that lost its
+   sentences. */
+.lt-lines__l li {
+  padding-block-end: var(--step-3);
+  border-block-end: 1px solid var(--border-subtle);
+  min-inline-size: 0;
+}
+
+/* ---- The wall ---------------------------------------------------------- */
+
+/* The same wall the Fun Stuff page uses, at a larger tile: there are ten
+   photographs here, not twenty-seven, and they are group shots where faces
+   are the subject. */
+.lt-wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--step-3);
+}
+
+@media (min-width: 48rem) { .lt-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 72rem) { .lt-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.lt-tile {
+  display: block;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--ink-5);
+  min-inline-size: 0;
+}
+
+.lt-tile img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+  /* Three of these are tall frames whose subject sits off-centre; they carry
+     their own --pos, the way the Fun Stuff wall does. */
+  object-position: var(--pos, 50% 50%);
+  transition: transform var(--duration-slow) var(--ease-smooth);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lt-tile:hover img, .lt-tile:focus-visible img { transform: scale(1.04); }
+}
+
+/* The caption sits on the picture rather than under it, so the grid stays a
+   grid of squares and a long caption cannot push one tile taller. */
+.lt-tile__cap {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: var(--step-6) var(--step-3) var(--step-3);
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink-100);
+  background: linear-gradient(to top,
+              color-mix(in oklab, #000 78%, transparent), transparent);
+  pointer-events: none;
+}
+
+/* ---- The award --------------------------------------------------------- */
+
+/* The award stands beside the photograph of it being won. One column until
+   there is room for two; the words keep their own measure either way, so
+   the picture takes the slack rather than the reading line. */
+/* align-items:start, not centre. The words are the subject and the print
+   stands next to them, so the two begin on the same line; centred, the text
+   floated in the middle of a tall photograph with air above and below. */
+.lt-award {
+  display: grid;
+  gap: var(--step-8);
+  align-items: start;
+  /* Capped. Without this the words stop at their own 42rem measure while
+     their column runs on to a share of 1300px, and the print — correctly
+     left-aligned in the next column — ends up 160px away at 1440 with
+     nothing in between. Capping the pair keeps the gap the gap. */
+  max-inline-size: 64rem;
+}
+
+@media (min-width: 56rem) {
+  .lt-award {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: var(--step-8);
+  }
+}
+
+.lt-award__words { display: grid; gap: var(--step-4); min-inline-size: 0; }
+
+/* A print, not a picture on a page: white board, a deep band under the
+   image to write on, a couple of degrees off square, and two shadows — a
+   contact shadow and a soft drop — so it reads as an object lying on the
+   page. The same two the home page's stickers use.
+
+   The board is painted rather than tokened: a Polaroid is white in every
+   palette, and --ink-100 follows the palette. */
+.lt-award__shot {
+  /* inline-size, not justify-self. justify-self shrink-to-fits the figure,
+     and an <img> set to 100% inside a shrink-to-fit parent has nothing to
+     resolve against — it collapsed the whole print to 101px at 1024 and
+     below while looking correct at 1280. A declared width cannot do that. */
+  margin: 0;
+  min-inline-size: 0;
+  inline-size: min(100%, 18rem);
+  padding: 0.85rem 0.85rem 0;
+  background: #FBF7EF;
+  border-radius: 2px;
+  transform: rotate(-2.2deg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 20px 44px rgba(0, 0, 0, .45);
+}
+
+/* Left of its column, not right: the print belongs beside the words, and
+   pushed to the far edge it read as a separate thing sharing a row. The
+   small start margin is for the tilt, which swings the corners wider than
+   the box. */
+@media (min-width: 56rem) {
+  .lt-award__shot { margin-inline: 0 auto; }
+}
+
+.lt-award__shot img {
+  inline-size: 100%;
+  block-size: auto;
+  display: block;
+  border-radius: 0;
+  border: 0;
+}
+
+/* The band. Written on in the same mono the rest of the site labels things
+   in — there is no handwriting face in this project and one caption is not
+   a reason to add one. */
+.lt-award__cap {
+  padding-block: 0.9rem 1.1rem;
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  text-align: center;
+  color: #2B2822;
+}
+
+/* The tilt is decoration. Anyone who has asked for less motion gets the
+   print square, which also removes the only thing here that widens its own
+   box beyond the column. */
+@media (prefers-reduced-motion: reduce) {
+  .lt-award__shot { transform: none; }
+}
+.lt-award__k { margin: 0; color: var(--accent-light); }
+.lt-award__t { margin: 0; }
+.lt-award__line {
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+.lt-award__body {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: var(--leading-body);
+}
+
+/* The trophy, in the accent, standing above the label rather than beside
+   it: at label size it would read as a bullet. */
+.lt-award__ico {
+  font-size: 1.7rem;
+  /* A literal hue. --accent-light resolves to --ink-100 under the mono
+     palette every page ships with, so the trophy came out the same white as
+     the heading. Gold, because it is a trophy. */
+  color: var(--hue-ochre);
+  margin-block-end: var(--step-1, .25rem);
+}
+
