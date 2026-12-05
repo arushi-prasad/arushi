@@ -1,7 +1,7 @@
 <!--meta
 route:
 title: Arushi Prasad
-desc: Design Manager and Product Design Leader who builds products, systems and the team behind both. 11+ years across B2C and B2B2C products.
+desc: Product Design Leader with 11+ years of experience shaping digital products, building high-performing teams and driving design transformation. Product strategy, design leadership, design systems, AI and technology.
 nav: home
 body_class: home
 stage: yes
@@ -184,9 +184,70 @@ foot: no
      </div>
     </div>
 
-    <div>
-      <p class="stage__lede">Design Manager and Product Design Leader who builds products, systems and the team behind both.</p>
-      <p class="stage__years t-label">11+ years across B2C and B2B2C products</p>
+    <!-- ======================================================================
+         THE POSITIONING STATEMENT
+         Four elements, three registers, and one sentence that starts above it.
+
+         The greeting and the mark read "Hi, I'm arushi", and the sentence
+         below continues from there rather than restating it. Read straight
+         through, the composition says: Hi, I'm arushi. I shape and scale
+         digital products...
+
+         TWO SENTENCES, TWO BLOCKS. The first sets on one line and the
+         second takes the two under it, which is the arrangement asked for
+         and the reason each sentence is its own <span> rather than the two
+         running together in one paragraph.
+
+         They are blocks, not a <br>, deliberately: a <br> is a hint a
+         browser's line-breaking algorithm may work around, and Safari's
+         text-wrap:pretty was caught doing exactly that to the old headline
+         on this page, rebalancing it into three even lines and overriding
+         the intended break. Two blocks cannot be rebalanced into each other.
+
+         The measure and the size are one decision, set by that arrangement:
+         sentence one is ~105 characters, so holding it on a single line
+         needs about 920px, which is why the measure is far wider than the
+         38rem a lede would normally take and the type is smaller than the
+         body step. Changing either one changes the line count.
+
+         Two registers now, not three. A headline sat between the mark and
+         the lede — "I build products, design organisations and systems that
+         scale." — and was cut on 3 Dec 2026 along with the two block spans
+         and the nowrap rules that had been holding it to two lines.
+
+           STATEMENT  the positioning, and the only sentence on the page. It
+                      was set at --text-sm while it was a caption under that
+                      headline; with the headline gone it is the thing being
+                      read, so it is back at --text-lg. Primary ink, because
+                      a single hero sentence should not be set in the tone
+                      reserved for supporting copy.
+           METADATA   the capabilities, in tertiary ink and the label mono.
+                      One line that closes the block. Four of them until
+                      3 Dec 2026, when Product Strategy was removed; three
+                      remain.
+
+         The sentence still completes the greeting above it: "Hi, I'm arushi"
+         then "I'm a Product Design Leader with 11+ years…".
+
+
+         .stage__years keeps its class name because stage.js measures the
+         bottom of this block to balance the composition, and it looks for
+         that class first. The row it names is still a row of label type
+         under the lede; what it holds is capabilities now rather than years,
+         and the years are read in the sentence above it as a fact rather
+         than as a tag.
+         =================================================================== -->
+    <div class="stage__say">
+      <p class="stage__lede"><span class="stage__sent">I shape digital products by bringing together
+      product strategy, design, technology and business thinking.</span><span class="stage__sent">My
+      work spans 0&rarr;1 product development across healthcare and employee experience, AI-native
+      experiences, building high-performing design organisations and creating scalable systems that
+      drive business outcomes.</span></p>
+      <ul class="stage__years t-label" role="list">
+        <li>Design Leadership</li>
+        <li>Design Systems</li>
+        <li>AI &amp; Technology</li>
+      </ul>
     </div>
 
     <!-- The same six destinations, below the wide-canvas breakpoint. -->

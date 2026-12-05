@@ -1,42 +1,224 @@
 /* ============================================================================
-   OKR — Team OKRs, Design Impact & Outcomes
+   OKR — Team OKRs
 
-   Three movements, in order: what the team was working towards (the original
-   sheets), what changed while that work ran (the metrics), and what it left
-   behind (the outcomes). The sheets are the evidence, so they come first and
-   they are never redrawn; the metrics are the expressive moment; the outcomes
-   are quiet type.
+   Seven movements since 25 Nov 2026: the organisation being built, the
+   strategic challenge, the framework, what changed while it ran, what does
+   not reduce to a figure, the leadership contribution, and the close.
+
+   The sheets are the evidence and are never redrawn. They used to sit in a
+   3-over-2 gallery beside a sticky intro; they now sit one per focus area,
+   because the five sheets and the five focus areas are the same five things.
+   .okr-split / .okr-grid are gone with that layout; .okr-tile stays, because
+   a tile is still a tile.
+
+   The metrics are the expressive moment, and the one place on the page where
+   three different kinds of claim sit side by side — a measured movement, a
+   count of work done, and a target. .imp__tier is what keeps them from
+   reading as four equivalent achievements.
    ========================================================================= */
 
 
-/* ── 1 · the OKR gallery ─────────────────────────────────────────────────
-   Intro on the left, sheets on the right, 3 over 2. The sources are portrait
-   (546–596 × ~1000), so at gallery size the type inside them is shape rather
-   than text — which is why every tile is a link to the full-resolution file.
-   The lightbox is an enhancement on top of that link, not a replacement. */
+/* ── the hero's paragraph ───────────────────────────────────────────────
+   It was two paragraphs on two measures — 54rem and 48rem — each tuned to
+   break in two lines. They are one paragraph now and it runs to the full
+   shell measure, so its left and right edges line up with the chip row
+   above it and with the sections below.
 
-.okr-split { display: grid; gap: var(--step-10); align-items: start; }
+   max-width:none overrides the 34rem .lede-hero__lede carries in
+   components.css, which is shared with five other Strategy pages and is not
+   touched here.
 
-@media (min-width: 60rem) {
-  .okr-split { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--step-16); }
-  /* The intro is set against the top of the first row of tiles, not floated
-     down the middle of a tall gallery. */
-  .okr-split__intro { position: sticky; top: calc(var(--nav-height, 4rem) + var(--step-8)); }
+   The measure is wide — about 150 characters a line at 1300px — which is
+   past what is comfortable to read. That is the trade this asks for: one
+   block, one set of edges. The leading carries a little extra to help the
+   eye find the next line. */
+.lede-hero__lede{ max-width:none; line-height:1.6; }
+
+/* .okr-intro was the second hero paragraph. It was merged into
+   .lede-hero__lede on 4 Dec 2026 and no markup uses the class now, so the
+   rule is gone with it. */
+
+.okr-chips {
+  list-style: none;
+  margin: var(--step-6) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--step-2) var(--step-3);
 }
 
-.okr-split__intro { display: grid; gap: var(--step-4); align-content: start; min-inline-size: 0; }
-.okr-split__intro h2 { margin: 0; }
-.okr-split__intro p  { margin: 0; }
+/* ── shared section furniture ────────────────────────────────────────────
+   Every section on this page opens the same way: an eyebrow, a heading, and
+   sometimes a paragraph. Declared once here rather than six times. */
 
-/* Two across, so the five fall 2 / 2 / 1 and the last sheet sits on its own
-   row. Two columns also buys each tile ~350px at 1440 instead of 226, which
-   is the difference between a thumbnail you can orient yourself in and one
-   you cannot. */
-.okr-grid {
+.okr-head {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--step-4);
-  min-inline-size: 0;
+  max-inline-size: 44rem;
+  margin-block-end: var(--step-10);
+}
+.okr-head h2 { margin: 0; }
+.okr-head h3 { margin: 0; }
+.okr-head p  { margin: 0; }
+
+/* A movement inside a section rather than the top of one, so it needs air
+   above it that the section's own padding is not providing. Used by the
+   Challenge and Strategic Intent blocks in section 02. */
+.okr-head--sub { margin-block-start: var(--step-16); }
+
+/* When what follows is the thing the block introduces — the three challenge
+   columns — rather than body copy, the gap under it comes in. */
+.okr-head--tight { margin-block-end: var(--step-6); }
+
+/* The heading of a movement, a step below the section's own h2 so the
+   outline reads as one section containing three parts rather than as three
+   sections sharing a padding. */
+.okr-head__t {
+  font-family: var(--font-display);
+  font-size: calc(var(--text-h2) * 0.72);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--track-heading);
+  line-height: 1.18;
+  color: var(--text-primary);
+  text-wrap: pretty;
+}
+
+/* Three short paragraphs that are one argument, so they are set closer
+   together than .prose siblings would be and on a narrower measure. */
+.okr-say {
+  display: grid;
+  gap: var(--step-4);
+  max-inline-size: 42rem;
+  margin-block-end: var(--step-12);
+}
+
+/* ── 02 · the three challenges ───────────────────────────────────────────
+   Not cards. A hairline over each, a light index, a title and a line — the
+   same construction .bey__list uses further down, so the two sections that
+   are both "a short numbered set" are built the same way. */
+
+.okr-chal {
+  list-style: none;
+  margin: 0 0 var(--step-6);
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.okr-chal__i {
+  display: grid;
+  gap: var(--step-3);
+  align-content: start;
+  padding-block: var(--step-5);
+  border-block-start: 1px solid var(--border-subtle);
+}
+.okr-chal__n {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.okr-chal__t {
+  margin: 0;
+  font-size: var(--text-h4);
+  font-weight: var(--weight-emphasis);
+  letter-spacing: var(--track-heading);
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+.okr-chal__v {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--text-secondary);
+  max-inline-size: 24rem;
+  text-wrap: pretty;
+}
+@media (min-width: 52rem) {
+  .okr-chal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .okr-chal__i {
+    padding-block: var(--step-5) 0;
+    padding-inline: var(--step-6);
+    border-block-start: 1px solid var(--border-subtle);
+  }
+  .okr-chal__i:first-child { padding-inline-start: 0; }
+}
+
+/* The four-step framework diagram lived here. It and its heading sentence
+   were removed on 4 Dec 2026, so .okr-flow, .okr-flow__list, .okr-flow__s,
+   .okr-flow__k and .okr-flow__cap all have no markup left and are gone with
+   them. */
+
+/* ── 03 · the five focus areas ───────────────────────────────────────────
+   A big index, the name set large, the focus line under it, and the sheet it
+   was written on. Three columns on a wide screen, stacked below that.
+
+   The sheet column is the narrowest of the three on purpose: at this size
+   the type inside a sheet is shape rather than text, and that is fine
+   because the tile is a link to the full-resolution file. It is a pointer to
+   the evidence, not the evidence itself. */
+
+.okr-areas {
+  display: grid;
+  gap: 0;
+  margin-block-end: var(--step-8);
+}
+.okr-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--step-5);
+  align-items: start;
+  padding-block: var(--step-10);
+  border-block-start: 1px solid var(--border-subtle);
+}
+.okr-area:last-child { border-block-end: 1px solid var(--border-subtle); }
+
+.okr-area__n {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.okr-area__body { display: grid; gap: var(--step-3); min-inline-size: 0; }
+/* Large, as asked. Three quarters of the h2 step: unmistakably the loudest
+   thing in its row and still clearly below the page's own h1. */
+.okr-area__t {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(var(--text-h2) * 0.75);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--track-heading);
+  line-height: 1.15;
+  color: var(--text-primary);
+  text-wrap: pretty;
+}
+.okr-area__f {
+  margin: 0;
+  max-inline-size: 34rem;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+.okr-area__sheet { max-inline-size: 15rem; }
+
+@media (min-width: 60rem) {
+  .okr-area {
+    grid-template-columns: 3.5rem minmax(0, 1fr) 15rem;
+    gap: var(--step-8);
+    align-items: start;
+  }
+  .okr-area__n { font-size: 2.5rem; }
+}
+@media (min-width: 46rem) and (max-width: 59.99rem) {
+  .okr-area { grid-template-columns: 3rem minmax(0, 1fr); }
+  .okr-area__sheet { grid-column: 2; }
 }
 
 .okr-tile {
@@ -78,12 +260,6 @@
 .okr-tile:hover, .okr-tile:focus-visible { border-color: var(--border-strong); }
 .okr-tile:hover::after, .okr-tile:focus-visible::after { opacity: 1; }
 
-.okr-cap {
-  margin: var(--step-4) 0 0;
-  font-size: var(--text-sm);
-  color: var(--text-tertiary);
-  line-height: var(--leading-body);
-}
 
 
 /* ── 2 · design impact & outcomes ────────────────────────────────────────
@@ -92,7 +268,6 @@
 
 .imp { margin-top: var(--step-8); }
 
-.imp__head { display: grid; gap: var(--step-4); max-inline-size: var(--prose-max, 38rem); }
 
 .imp__grid {
   display: grid;
@@ -122,6 +297,53 @@
 }
 
 .imp__i:hover { border-color: var(--border-strong); }
+
+/* THE TIER LABEL, and the reason this section is honest.
+
+   Three different kinds of claim sit in one grid: two movements measured
+   over the same period, one count of work completed, and one target that was
+   never a result. Left to look alike they read as four equivalent
+   achievements, which is exactly the overclaim this page exists not to make.
+   So each card says at the top which of the three it is, before the figure
+   is read rather than in a footnote after it.
+
+   The three are distinguished by weight and ink, not by four more colours:
+   a measured movement is the only one that gets the card's own hue, built
+   work is neutral, and a target is outlined rather than filled — a shape
+   that reads as "not yet" without needing to be red. */
+.imp__tier {
+  margin: 0 0 var(--step-3);
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  font-weight: 600;
+  line-height: 1;
+  padding: .45em .7em;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+}
+.imp__tier--measured {
+  color: var(--imp-hue, var(--text-primary));
+  background: color-mix(in srgb, var(--imp-hue, var(--accent)) 14%, transparent);
+}
+.imp__tier--built {
+  color: var(--text-secondary);
+  background: var(--surface-raised);
+}
+.imp__tier--target {
+  color: var(--text-tertiary);
+  border-color: var(--border-strong);
+  background: none;
+}
+
+/* A target is the one card that is not a record of anything, so its figure
+   is set in the secondary ink the rest of the card is written in rather than
+   in the primary ink the three factual figures get. */
+.imp__i--target .imp__to { color: var(--text-secondary); }
 
 .imp__k {
   margin: 0;
@@ -175,20 +397,15 @@
   line-height: var(--leading-body);
 }
 
-.imp__tag {
-  display: inline-flex; align-items: center; gap: .45em;
-  font-family: var(--font-label); font-size: var(--text-label);
-  letter-spacing: var(--track-label); text-transform: uppercase;
-  color: var(--hue-ochre);
-}
 
-.imp__tag::before { content: ""; inline-size: .4em; block-size: .4em; border-radius: 50%; background: currentColor; }
 
 
 /* ── 3 · beyond the numbers ──────────────────────────────────────────────
    Type only. A hairline rule, a mono index and a line of text.            */
 
-.bey { margin-top: var(--step-16); }
+/* .bey was a nested block inside the impact section and carried its own top
+   margin for it. It is its own <section> now, so the section's padding does
+   that job and the margin would be a second one. */
 
 /* Four typographic columns divided by hairlines, not four more boxes. The
    index is set large and light so it reads as a marker rather than a label,
@@ -196,7 +413,7 @@
    metrics above it. */
 .bey__list {
   list-style: none;
-  margin: var(--step-8) 0 0;
+  margin: 0 0 var(--step-8);
   padding: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -220,11 +437,28 @@
   font-variant-numeric: tabular-nums;
 }
 
+.bey__body { display: grid; gap: var(--step-2); min-inline-size: 0; }
+
 .bey__t {
+  margin: 0;
   font-size: var(--text-body);
+  font-weight: var(--weight-emphasis);
   color: var(--text-primary);
   line-height: var(--leading-body);
   max-inline-size: 22rem;
+  text-wrap: pretty;
+}
+
+/* Added 25 Nov 2026. Each of the four gained a line of its own saying what
+   the intention actually is, so the section stopped being four headings with
+   nothing under them. */
+.bey__v {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--text-secondary);
+  max-inline-size: 22rem;
+  text-wrap: pretty;
 }
 
 /* From here the divider turns vertical and the rows become one band. */
@@ -246,3 +480,13 @@
 @media (min-width: 46rem) and (max-width: 59.99rem) {
   .bey__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--step-10); }
 }
+
+
+/* The leadership contribution lived here — a paragraph and five lines. It
+   was removed on 4 Dec 2026, so .okr-role, .okr-role__text and
+   .okr-role__list have no markup left and are gone with it. */
+
+/* The closing section lived here — a headline, a supporting paragraph and
+   the row of links to the neighbouring Strategy pages. All three were
+   removed on 4 Dec 2026, so .okr-close, .okr-close__t and .okr-close__v have
+   no markup left and are gone with them. The page now ends on section 06. */

@@ -1,10 +1,15 @@
 /* ===========================================================================
-   INITIATIVES — the nine working files, as an index.
+   INITIATIVES — the five working files, as an index.
 
    A table in shape, a list of links in substance. A real <table> cannot hold
    a link across a whole row, and full-row clickability is the point here, so
-   this is one grid shared by a header line and nine <li>s: the columns line
-   up exactly as a table's would and every row is a single, focusable target.
+   this is one grid shared by the <li>s: the columns line up exactly as a
+   table's would and every row is a single, focusable target.
+
+   Since 25 Nov 2026 the five rows are split across three .ini lists, one per
+   theme, rather than sitting in a single list. Nothing in the row rules
+   below changed for it — each list is a complete .ini on its own, and the
+   grouping is done entirely by the block above.
 
    Nothing here is new. The grid, the hairlines, the chip and the arrow are
    the same pieces the Work index and the Leadership highlights are built
@@ -22,9 +27,44 @@
    evidence pages, which were not asked for. */
 .lede-hero + .section{ padding-block-start:var(--step-6); }
 
+/* The hero sentence, held to TWO lines instead of three.
+
+   .lede-hero__lede is shared — six Strategy pages use it — and its 34rem
+   measure carries about 50 characters a line at --text-lg. This page's
+   sentence is 133 characters, so it broke over three. 48rem carries about
+   71, which puts it in two with room to spare.
+
+   Scoped here rather than in components.css for the same reason the rule
+   above is: initiatives.css is loaded by the Strategy landing page and
+   nothing else, so the other five pages that share this class keep the
+   measure their own copy was set against.
+
+   Below 980px components.css already drops the cap to none, so this only
+   ever applies where there is width to spend. */
+.lede-hero__lede{ max-width:48rem; }
+
+/* ---- The page's measure, matched to Work --------------------------------
+   Work sits in .wk-shell and Strategy sat in the full .shell, so the two
+   index pages were 960px and 1300px wide — noticeably different for two
+   pages that are the same kind of thing. Both are now 70rem (1120px): Work
+   came up from 60rem and Strategy came down from the full container, which
+   is the meet-in-the-middle Arushi asked for.
+
+   Scoped to this page's own two boxes rather than to .shell, because the
+   navigation and the footer are .shell too and narrowing those would move
+   chrome that is shared with every other page. */
+.lede-hero.shell,
+.section.shell{ max-width:min(var(--content-max), 70rem); }
+
+/* The three theme headings and their grouping lived here from 25 Nov to
+   3 Dec 2026. The headings were removed and the five rows brought back into
+   one list, so .st-intro, .st-theme, .st-theme__head, .st-theme__kicker,
+   .st-theme__title and .st-theme__desc all have no markup left and are gone
+   with them. .ini below is unchanged and always was. */
+
 .ini{
   margin-top:0;
-  --ini-cols:minmax(0,1.15fr) minmax(0,0.8fr) minmax(0,1.15fr) 1.5rem;
+  --ini-cols:minmax(0,1.15fr) minmax(0,0.8fr) minmax(0,1.15fr) 1.8rem;
 }
 
 .ini__list{ list-style:none; margin:0; padding:0; }
@@ -92,17 +132,40 @@
   transition:color var(--duration-base) var(--ease-smooth);
 }
 
+/* THE ARROW SITS IN A DISC, and it is shown at rest.
+
+   Ported from .hl-row--go .hl-row__arrow on the Leadership index, which is
+   the same construction against the same shape of token: --hl-bg / --hl-ink
+   there, --ini-bg / --ini-ink here. Every row carries a pair already, so
+   each of the five discs takes its own accent with nothing new declared.
+
+   At rest the glyph IS the row's accent, on a 20% tint of the same colour.
+   That is what "aligned with the hover background" means in practice: the
+   disc is a quiet preview of the ground the row turns when it is read.
+
+   Sized in rem rather than em so the five discs match each other whatever
+   length their row runs to, and box-sizing so the padding eats into the
+   square instead of growing it.
+
+   This replaces the ivory-on-hover treatment that was here before. That one
+   measured 1.52:1 on lime and was close to invisible; the glyph is back to
+   --ini-ink on a tint of itself, which is the 6-7:1 it had originally. The
+   note that used to sit here recommended exactly this fix. */
 .ini__arrow{
-  width:1rem; height:1rem;
+  box-sizing:border-box;
+  width:1.8rem; height:1.8rem;
+  padding:0.42rem;
+  border-radius:50%;
   justify-self:end; align-self:center;
   fill:none; stroke:currentColor; stroke-width:1.4;
   stroke-linecap:round; stroke-linejoin:round;
-  color:var(--text-tertiary);
-  opacity:0;
-  transform:translate(-3px, 3px);
-  transition:opacity var(--duration-base) var(--ease-smooth),
-             transform var(--duration-base) var(--ease-smooth),
-             color var(--duration-base) var(--ease-smooth);
+  background:color-mix(in srgb, var(--ini-bg) 20%, transparent);
+  color:var(--ini-bg);
+  opacity:1;
+  transform:none;
+  transition:color var(--duration-base) var(--ease-smooth),
+             background-color var(--duration-base) var(--ease-smooth),
+             transform var(--duration-base) var(--ease-smooth);
 }
 
 /* ---- Being read -------------------------------------------------------
@@ -121,8 +184,7 @@
   outline-offset:-3px;
 }
 .ini__link:focus-visible .ini__name,
-.ini__link:focus-visible .ini__doc,
-.ini__link:focus-visible .ini__arrow{ color:var(--ini-ink); }
+.ini__link:focus-visible .ini__doc{ color:var(--ini-ink); }
 .ini__link:focus-visible .ini__impact{
   color:color-mix(in srgb, var(--ini-ink) 85%, transparent);
 }
@@ -130,14 +192,19 @@
   color:var(--ini-ink);
   border-color:color-mix(in srgb, var(--ini-ink) 40%, transparent);
 }
-.ini__link:focus-visible .ini__arrow{ opacity:1; transform:none; }
+.ini__link:focus-visible .ini__arrow{
+  color:var(--ini-ink);
+  background:color-mix(in srgb, var(--ini-ink) 16%, transparent);
+  transform:translate(3px, -3px);
+}
 .ini__link:focus-visible .ini__name{ transform:translateX(3px); }
+
+/* The arrow's lit state is declared with the rest of it above. */
 
 @media (hover:hover) and (pointer:fine){
   .ini__link:hover{ background-color:var(--ini-bg); color:var(--ini-ink); }
   .ini__link:hover .ini__name,
-  .ini__link:hover .ini__doc,
-  .ini__link:hover .ini__arrow{ color:var(--ini-ink); }
+  .ini__link:hover .ini__doc{ color:var(--ini-ink); }
   .ini__link:hover .ini__impact{
     color:color-mix(in srgb, var(--ini-ink) 85%, transparent);
   }
@@ -145,13 +212,17 @@
     color:var(--ini-ink);
     border-color:color-mix(in srgb, var(--ini-ink) 40%, transparent);
   }
-  .ini__link:hover .ini__arrow{ opacity:1; transform:none; }
+  .ini__link:hover .ini__arrow{
+    color:var(--ini-ink);
+    background:color-mix(in srgb, var(--ini-ink) 16%, transparent);
+    transform:translate(3px, -3px);
+  }
   .ini__link:hover .ini__name{ transform:translateX(3px); }
 }
 
 /* ---- Tablet: the impact column is the one that can afford to give. ---- */
 @media (max-width:980px){
-  .ini{ --ini-cols:minmax(0,1.2fr) minmax(0,0.7fr) minmax(0,1fr) 1.25rem; }
+  .ini{ --ini-cols:minmax(0,1.2fr) minmax(0,0.7fr) minmax(0,1fr) 1.8rem; }
   .ini__link{ gap:var(--step-5); }
 }
 
@@ -165,10 +236,10 @@
     align-items:start;
     position:relative;
   }
-  .ini__name{ padding-right:1.4rem; }
+  .ini__name{ padding-right:2.3rem; }
   /* The arrow has no column of its own here, so it sits on the first line. */
   .ini__arrow{
-    position:absolute; right:var(--step-4); top:var(--step-5);
+    position:absolute; right:var(--step-4); top:calc(var(--step-5) - 0.4rem);
     justify-self:auto;
   }
   /* Nothing slides sideways in a stack — it would only shorten the name. */
@@ -179,5 +250,7 @@
   .ini__link,.ini__name,.ini__arrow,.ini__doc,
   .ini__impact,.ini__cat .chip{ transition:none; }
   .ini__link:focus-visible .ini__name{ transform:none; }
-  .ini__arrow{ transform:none; }
+  .ini__arrow,
+  .ini__link:hover .ini__arrow,
+  .ini__link:focus-visible .ini__arrow{ transform:none; }
 }

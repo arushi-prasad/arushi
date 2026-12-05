@@ -3,7 +3,7 @@ route: leadership
 title: Leadership
 desc: How I build design teams: the philosophy, the evidence behind it, and the two bodies of work it rests on: the team itself, and the design system.
 nav: leadership
-sheets: leadership-index
+sheets: leadership-index, type3
 -->
 
 <!-- The same hero every other section page opens on, so the breadcrumb, the
@@ -26,26 +26,100 @@ sheets: leadership-index
     <p class="li-statement">Over time, I&rsquo;ve learned that building a design team is as much about
     creating the right conditions as it is about the work itself.<br>
     That means setting clear expectations, helping people grow, and building practices that make good
-    decisions easier.<br>
-    When people have the clarity and confidence to do their best work, the whole team moves forward.</p>
+    decisions easier.</p>
   </div>
 
   <div class="li-intro__right">
 
-    <!-- Both figures are Arushi's own, supplied directly and confirmed on
-         27 Oct 2026. Neither is traceable to a file in this repository. -->
-    <div class="li-metrics" data-reveal>
-      <div class="li-metric">
-        <p class="li-metric__value">25</p>
-        <h3 class="li-metric__label">Onboarded and Trained Designers</h3>
-        <p class="li-metric__note">Trained and onboarded 500+ new hires on Diversity, Equity and
-        Inclusion in Design topics as part of Meta Design Camp Onboarding sessions.</p>
-      </div>
-      <div class="li-metric">
-        <p class="li-metric__value">100+</p>
-        <h3 class="li-metric__label">Mentorship sessions</h3>
-        <p class="li-metric__note">Hold weekly 1:1&rsquo;s with designers to help educate, guide and
-        assess design process, communication and execution.</p>
+    <!-- ======================================================================
+         LEADERSHIP IMPACT
+         Four figures in one grid, placed between the statement on the left and
+         the detailed content below: on a wide screen it opens the right
+         column beside the sticky statement, and below 900px the column
+         collapses and it reads directly under the introduction, which is
+         where it was asked for in both cases.
+
+         Two of the four were added on 25 Nov 2026; the other two are the
+         25 / 100+ pair that already lived on this page in a block of their
+         own. They were folded in the same day so the figures are one set in
+         one grid, rather than some laid out one way and some another.
+
+         It reuses .li-metric wholesale rather than introducing a second way
+         of setting a number on this page — including .li-metric__arrow,
+         which was already written for "a pair of figures" and had no markup
+         using it until now. What is new here is only the frame around them:
+         hairlines rather than cards, because a grid of boxes is the SaaS
+         dashboard this is explicitly not meant to be.
+
+         Every cell is a figure and a label. Nothing has been added to any
+         of them that was not supplied, and the two explanatory notes the
+         last pair used to carry were removed on 25 Nov 2026.
+
+         A plain div rather than a <section>, and no heading of any kind. It
+         carried a title and a standfirst until 25 Nov 2026; both were cut.
+         A <section> with no accessible name is a landmark a screen reader
+         announces and cannot label, which is worse than not being a landmark
+         at all, so the element went back to a div. The h3 labels still sit
+         under the page's own h2, so the outline is unchanged.
+
+         THE TWO RETENTION FIGURES ARE OFF THIS PAGE AGAIN.
+         Annual attrition 32% -> 12% and average tenure 1.6 -> 3.2 yrs were
+         removed on 3 Dec 2026. They come from "Known evidence" in
+         homepage-master.md, but her own audit and build spec both list the
+         attrition and tenure claims as needing confirmation before
+         publishing. She ruled them off THIS page on 20 Oct 2026, asked for
+         them back on 25 Nov, and has now taken them off again. If a third
+         request puts them back, they are the flagged pair and the phrasing
+         must stay non-causal.
+
+         They are still published on the home page and on
+         /designops/team-okrs/, which this change did not touch.
+
+         PROVENANCE OF THE FOUR THAT REMAIN:
+           2 to 20        published elsewhere on this site already - the
+                          Highlights row below, the nav and the homepage arc.
+                          NOTE: /leadership/team/ says "2023  24 designers"
+                          and the source document says 22. Three figures,
+                          flagged and unreconciled.
+           6+ products    supplied here; not traceable to a file in this repo.
+           25 / 100+      hers, supplied directly and confirmed 27 Oct 2026;
+                          also not traceable to a file in this repo.
+
+         None of this is a reason not to publish what she asked for. It is
+         written down so the next person does not have to rediscover it.
+         =================================================================== -->
+    <div class="li-impact" data-reveal>
+      <div class="li-impact__grid">
+        <div class="li-metric li-impact__cell">
+          <p class="li-metric__value">2<span class="li-metric__arrow" aria-hidden="true">&rarr;</span><span class="sr-only">to</span>20</p>
+          <h3 class="li-metric__label">Design team scaled</h3>
+        </div>
+        <div class="li-metric li-impact__cell">
+          <p class="li-metric__value">6+</p>
+          <h3 class="li-metric__label">Products across the health ecosystem</h3>
+        </div>
+
+        <!-- Cells five and six. These two are Arushi's own figures, supplied
+             directly and confirmed on 27 Oct 2026; neither is traceable to a
+             file in this repository. They sat in their own .li-metrics block
+             until 25 Nov 2026 and are now cells in the same grid, so the six
+             read as one set rather than as four plus two laid out differently.
+
+             Both carried a .li-metric__note describing the activity behind
+             the figure — 500+ new hires on DEI topics at Meta Design Camp,
+             and weekly 1:1s on process, communication and execution. Both
+             were cut the same day. Every cell in the grid is now a figure and
+             a label and nothing else, which is what makes the three rows the
+             same shape. The copy is in git history if either is wanted back;
+             nothing else referenced it. -->
+        <div class="li-metric li-impact__cell">
+          <p class="li-metric__value">25</p>
+          <h3 class="li-metric__label">Onboarded and Trained Designers</h3>
+        </div>
+        <div class="li-metric li-impact__cell">
+          <p class="li-metric__value">100+</p>
+          <h3 class="li-metric__label">Mentorship sessions</h3>
+        </div>
       </div>
     </div>
 

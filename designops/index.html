@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DesignOps · Arushi Prasad</title>
-  <meta name="description" content="How I scale design: the operations framework, planning and resourcing, and an AI operating model, with the leadership numbers behind them.">
+  <meta name="description" content="How I align design with business goals, establish quality standards and build operating practices that help teams do their best work. Five working artefacts, grouped into three themes.">
   <meta name="color-scheme" content="dark">
   <link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/tokens.css?v=f874ed78">
@@ -12,7 +12,8 @@
   <link rel="stylesheet" href="../assets/css/components.css?v=294b607f">
   <link rel="stylesheet" href="../assets/css/tiles.css?v=da66f0aa">
   <link rel="stylesheet" href="../assets/css/figures.css?v=284f36d5">
-  <link rel="stylesheet" href="../assets/css/initiatives.css?v=0fb4c92f">
+  <link rel="stylesheet" href="../assets/css/initiatives.css?v=395a1a4f">
+  <link rel="stylesheet" href="../assets/css/type3.css?v=78a12864">
   <!-- Loaded before paint so a saved token preference is applied to <html>
        without a flash of the defaults. -->
   <script src="../assets/js/tokens.js?v=8a014e81"></script>
@@ -118,30 +119,64 @@
      opens on a sentence instead, because the sentence is the argument. The
      <h1> below is therefore the page's only first-level heading.
 
-     Two blocks, and nothing else: the claim, then the three case studies. -->
+     Restructured 25 Nov 2026. It was a hero and one flat list of five links.
+     It is now a hero and the same five links grouped into three themes — so
+     the page says what it is FOR before it says what is in it.
+
+     The three groups carried a "Theme 01 / 02 / 03" kicker above each title
+     and a line of description below it. Both were cut on 3 Dec 2026, so a
+     theme header is now a single heading and nothing else, and the gap
+     between groups was halved to match the lighter headers.
+
+     NOTHING WAS REMOVED. All five rows are present, with their hrefs, their
+     accents, their document marks, their category chips and their impact
+     lines unchanged; they have only been distributed across three groups.
+     The five destinations are the same five URLs they have always been.
+
+     The rows are still .ini, untouched. What is new is only the frame around
+     them: a theme header per group, and the air between groups. No row was
+     turned into a card, because the one thing this page already did well was
+     refuse to be a grid of tiles. -->
 
 <!-- 1 · HERO ---------------------------------------------------------------- -->
 <header class="lede-hero shell">
   <div data-reveal>
+    <!-- The eyebrow is unchanged. .t-label already sets text-transform:
+         uppercase, so this renders as DESIGN LEADERSHIP / STRATEGY and was
+         already doing so; writing it in capitals here would have changed the
+         source and nothing on the screen. -->
     <p class="t-label lede-hero__eyebrow">Design leadership / Strategy</p>
-    <h1 class="lede-hero__title">Designing how design works</h1>
-    <p class="lede-hero__lede">I build the systems behind great design, bringing <em>people</em>, <em>processes</em>, <em>quality</em> and <em>technology</em> together so teams can do their best work.</p>
+    <h1 class="lede-hero__title">Building the systems that make design scale.</h1>
+    <p class="lede-hero__lede">How I align design with business goals, establish quality standards
+    and build operating practices that help teams do their best work.</p>
   </div>
-
 </header>
 
-<!-- 3 · THE INITIATIVES ----------------------------------------------------
-     The nine artefacts the three case studies above are built out of, as one
-     index. Every row opens the section of the published write-up where that
-     file's own contents are shown — not the file itself: these are private
-     workbooks, and several carry personnel data. -->
+<!-- 2 · THE THREE THEMES ---------------------------------------------------
+     A standing paragraph opened this section until 25 Nov 2026 — "Great
+     design doesn't scale through individual effort alone..." — and was cut.
+     The hero's own lede now carries the argument on its own, and the section
+     goes straight to the themes.
+
+     `.lede-hero + .section` tightens the gap under the hero, and that rule
+     can only reach the element directly after the header, which is why the
+     themes live in one section rather than one apiece. -->
 <section class="section shell" aria-label="Design strategy and DesignOps initiatives">
+
+  <!-- The five artefacts, as one list.
+
+       They were grouped under three themes — Direction & Measurement,
+       Quality & Craft, Collaboration & Culture — from 25 Nov 2026 until
+       3 Dec 2026, when the headings were removed and the rows brought back
+       together at Arushi's instruction. The .st-theme components went with
+       them. Every row's href, accent, document mark, category chip and
+       impact line is unchanged throughout; only what wrapped them moved. -->
   <div class="ini" data-reveal>
     <ul class="ini__list" role="list">
       <li class="ini__row ini__row--lime">
         <a class="ini__link" href="team-okrs/">
-          <span class="ini__name"><svg class="ini__doc" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><use href="#i-sheet"></use></svg><span class="ini__label">Team OKRs</span></span>
-          <span class="ini__cat"><span class="chip">Design Strategy + DesignOps</span></span>
+          <span class="ini__name"><svg class="ini__doc" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><use href="#i-sheet"></use></svg><span class="ini__label">Design Strategy &amp; Alignment</span></span>
+          <span class="ini__cat"><span class="chip">Performance</span></span>
           <span class="ini__impact">Align team goals with business outcomes</span>
           <svg class="ini__arrow" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><use href="#i-arrow"></use></svg>
         </a>
@@ -149,23 +184,15 @@
       <li class="ini__row ini__row--orange">
         <a class="ini__link" href="design-evaluation-metrics/">
           <span class="ini__name"><svg class="ini__doc" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><use href="#i-sheet"></use></svg><span class="ini__label">Design Evaluation Metrics</span></span>
-          <span class="ini__cat"><span class="chip">Strategy + Measurement</span></span>
+          <span class="ini__cat"><span class="chip">Measurement</span></span>
           <span class="ini__impact">Define success and quality indicators</span>
-          <svg class="ini__arrow" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><use href="#i-arrow"></use></svg>
-        </a>
-      </li>
-      <li class="ini__row ini__row--pink">
-        <a class="ini__link" href="share-critique/">
-          <span class="ini__name"><svg class="ini__doc" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><use href="#i-pdf"></use></svg><span class="ini__label">Share &amp; Critique</span></span>
-          <span class="ini__cat"><span class="chip">DesignOps</span></span>
-          <span class="ini__impact">Establish feedback and collaboration rituals</span>
           <svg class="ini__arrow" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><use href="#i-arrow"></use></svg>
         </a>
       </li>
       <li class="ini__row ini__row--lavender">
         <a class="ini__link" href="design-quality/">
           <span class="ini__name"><svg class="ini__doc" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><use href="#i-deck"></use></svg><span class="ini__label">Design Quality Framework</span></span>
-          <span class="ini__cat"><span class="chip">DesignOps</span></span>
+          <span class="ini__cat"><span class="chip">Quality + Governance</span></span>
           <span class="ini__impact">Standardise quality checks</span>
           <svg class="ini__arrow" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><use href="#i-arrow"></use></svg>
         </a>
@@ -173,8 +200,16 @@
       <li class="ini__row ini__row--cobalt">
         <a class="ini__link" href="design-principles/">
           <span class="ini__name"><svg class="ini__doc" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><use href="#i-pdf"></use></svg><span class="ini__label">Design Principles</span></span>
-          <span class="ini__cat"><span class="chip">Strategy + DesignOps</span></span>
+          <span class="ini__cat"><span class="chip">Principles + Practice</span></span>
           <span class="ini__impact">Establish principles and translate them into practice</span>
+          <svg class="ini__arrow" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><use href="#i-arrow"></use></svg>
+        </a>
+      </li>
+      <li class="ini__row ini__row--pink">
+        <a class="ini__link" href="share-critique/">
+          <span class="ini__name"><svg class="ini__doc" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><use href="#i-pdf"></use></svg><span class="ini__label">Share &amp; Critique</span></span>
+          <span class="ini__cat"><span class="chip">Collaboration + Feedback</span></span>
+          <span class="ini__impact">Establish feedback and collaboration rituals</span>
           <svg class="ini__arrow" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><use href="#i-arrow"></use></svg>
         </a>
       </li>

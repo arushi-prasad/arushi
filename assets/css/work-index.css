@@ -9,7 +9,9 @@
 /* A measure narrower than the 76rem shell. Two columns pulled to opposite
    ends of the full width would leave the eye travelling the width of a desk
    between a company and its project. */
-.wk-shell{ max-width:min(var(--content-max), 60rem); }
+/* 70rem, up from 60rem on 3 Dec 2026, so Work and Strategy are the same
+   width. The matching rule is in initiatives.css. */
+.wk-shell{ max-width:min(var(--content-max), 70rem); }
 
 .wk-title{ margin-top:var(--step-5); }
 .lede-hero.wk-shell{ padding-block:var(--step-16) var(--step-10); }

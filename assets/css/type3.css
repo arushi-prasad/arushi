@@ -1,0 +1,132 @@
+/* ===========================================================================
+   TYPE3 — Satoshi on Work, Strategy, Leadership and About.
+
+   Loaded by 17 fragments: the three section landings (/work/, /designops/,
+   /leadership/), their inner pages, and /about/ (added 5 Dec 2026). It is
+   the LAST sheet in each of their `sheets:` lists, so it lands after tokens,
+   base, components and their own page sheets and wins every tie on equal
+   specificity. The pages that do NOT load it — home, systems, fun,
+   experiments, writing, snippets — are untouched, and nothing here writes to
+   a global token file, so that separation holds by construction.
+
+   WHAT ABOUT KEEPS. /about/ has one face this file deliberately does not
+   reach: --font-script (Snell Roundhand), declared on `.ab-hero, .ab-jr` in
+   about.css. It sets the name "arushi" (.ab-hero__me) and the three
+   left-column headings (.ab-jr__h — My journey / On this site / How I
+   think). Arushi asked for both to stay as they are, and they do, because
+   this file only ever rewrites --font-sans / mono / display / body / label.
+   Do not add --font-script to that list.
+
+   WHAT THIS SETS, AND WHAT IT NO LONGER SETS
+
+   It sets the FACE and the WEIGHTS. It does not set sizes any more.
+
+   From 3 Dec 2026 this file also collapsed the --text-* ramp to three
+   values — L 68px, M 17px, S 12px — so these three pages ran a three-size
+   scale. That was removed the same day: it made the pages read noticeably
+   smaller than the rest of the site, because collapsing the ramp pulled
+   several steps DOWN rather than up. Measured at 1440 against every other
+   page:
+
+       --text-lg    21px -> 17px      ledes and statements
+       --text-h4    20px -> 17px      card and row titles
+       --text-mono  13px -> 12px
+       --text-h1    72px -> 68px      page titles
+       nav links    14px -> 12px
+
+   Five steps smaller, and only two larger. So the ramp is back to the site's
+   own: a paragraph, a lede, a nav item and a card title on these three pages
+   are now the same size as the same thing on the home page, a case study or
+   an evidence page. THE THREE-SIZE RULE NO LONGER APPLIES TO SIZES — it
+   cannot, because matching the rest of the site means using the site's ramp,
+   and that ramp has more than three steps. Three WEIGHTS still hold.
+
+   If a three-size scale is ever wanted again, it belongs in tokens.css as a
+   site-wide decision rather than on three pages, so nothing ends up looking
+   smaller than the page it links to.
+   ========================================================================= */
+
+/* ---------- The face. Self-hosted, like every other on this site. --------
+   Satoshi is Indian Type Foundry's, free from Fontshare under the ITF Free
+   Font License, which permits web embedding. Same file the home page uses;
+   declaring it twice costs nothing because the browser dedupes by source. */
+@font-face{
+  font-family:"Satoshi"; font-style:normal; font-weight:300 900; font-display:swap;
+  src:url("../fonts/satoshi-variable.woff2") format("woff2");
+}
+
+:root{
+  /* The face, everywhere on these three pages. --font-display / body / label
+     all resolve through these two, and the [data-type] blocks in tokens.css
+     set the same three leaves, so overriding all five keeps the Type control
+     from reintroducing Inter Tight or Geist Mono here. */
+  --font-sans:"Satoshi",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-mono:"Satoshi",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-display:var(--font-sans);
+  --font-body:var(--font-sans);
+  --font-label:var(--font-sans);
+
+  /* Three weights: 700 for the page title, 500 for headings and emphasis,
+     400 for everything else. --weight-heading drops from the site's 600 to
+     500 so 700 is left to the page title alone. */
+  --weight-display:700;
+  --weight-heading:500;
+  --weight-emphasis:500;
+  --weight-body:400;
+
+  /* The one size this file still sets. See below. */
+  --t3-mid:clamp(1.75rem, 1.1rem + 2vw, 2.5rem);
+}
+
+/* ---------- The two figures on Leadership that were sized by hand --------
+   The six metric values and the "Highlights" heading, both asked for
+   explicitly: the figures reduced on 3 Dec 2026, and the heading brought
+   down to match them the same day. 28px -> 40.8px.
+
+   Everything else on these pages takes the size the rest of the site gives
+   it. These two are the exception because they were named as one. */
+.li-metric__value,
+.li-highlights__head{ font-size:var(--t3-mid); }
+
+
+/* ---------- REPRODUCED ARTEFACTS KEEP THEIR OWN TYPOGRAPHY --------------
+   The rule this site already follows in three places, now followed in a
+   fourth. The arushi wordmark keeps Inter Tight because the page measures
+   it. The WorkPerks design-system specimens keep Figtree and Anton because
+   they ARE the WorkPerks design system — those are hard-coded in the
+   generated wpds.css and cannot follow a token even if asked. And the
+   ClaimFlow demo keeps the face it was designed in.
+
+   vidal.css opens by arguing that recolouring a product screen to match a
+   portfolio is a lie about the product. The same is true of restyling its
+   type: the demo in section 09 reproduces a real prototype, and a reader is
+   entitled to see it as it was. Redefining the token leaves INSIDE .cf-frame
+   is enough — every .cf__* rule reads var(--font-*), so the whole subtree
+   resolves to the product's face without naming a single one of them.
+
+   Its weights go with it. .cf__* uses 300 and 600, which are the product's,
+   not the portfolio's, and are exempt from the three-weight rule for the
+   same reason the specimens' 600 and 800 are. */
+.cf-frame{
+  --font-sans:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --font-display:var(--font-sans);
+  --font-body:var(--font-sans);
+  --font-label:var(--font-mono);
+  font-family:var(--font-sans);
+}
+
+
+/* ---------- Three weights: the portfolio's own strays ------------------
+   Four rules on two inner pages wrote a weight outside 400 / 500 / 700 —
+   three light numerals at 300 and one tag at 600. They are the portfolio's
+   own type, not a reproduced product's, so they come into the scale.
+
+   Overridden here rather than edited in okr.css and dq.css so the whole
+   three-weight decision lives in one file and can be lifted in one edit. */
+.okr-chal__n,
+.okr-area__n,
+.bey__n,
+.dq-cap__n{ font-weight:400; }
+
+.imp__tier{ font-weight:500; }

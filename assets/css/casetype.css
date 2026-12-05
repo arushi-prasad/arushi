@@ -1,0 +1,855 @@
+/* ===========================================================================
+   CASETYPE — the narrative type scale for the three Work case studies.
+
+   Loaded by /work/vidal/health-claims/, /work/workperks/, /work/vytals/ and
+   /designops/team-okrs/ — and nowhere else, so the generic rules below need
+   no scoping selector: if this file is parsed, the page is one of the four.
+   It is the LAST sheet on each, so it lands after tokens, base, components,
+   the page's own sheet and type3.
+
+   The four split cleanly into two shapes and cannot collide: the three Work
+   case studies render .case__main and no .lede-hero; team-okrs renders
+   .lede-hero and no .case__main. Checked, not assumed.
+
+   THE REFERENCE, AND WHAT WAS TAKEN FROM IT
+   A case study with three registers and nothing between them: a prominent
+   but restrained section heading, body copy a good step smaller and lighter,
+   and label type smaller again. No text content was taken — only the scale
+   and the weights.
+
+     L  clamp(1.375rem, 1.1rem + 0.5vw, 1.625rem)   22px -> 26px   600
+        Section headings and sub-headings.
+     M  1.0625rem                                   17px           400
+        Body copy, ledes, metadata values. Line height 1.6.
+     S  0.75rem                                     12px           500
+        Eyebrows, metadata keys, all label type.
+
+   THREE WEIGHTS: 600 heading, 500 label, 400 body. Nothing else.
+
+   WHAT IS DELIBERATELY NOT TOUCHED, and why
+
+   1. THE HERO TITLE stays at 116px. It is the page's masthead, not a section
+      heading — the reference has no equivalent, its page name sits in a
+      small top bar instead, so there is nothing there to size it against.
+      The three sizes govern the CONTENT; the hero is a fourth step and is
+      meant to be.
+
+   2. TYPE INSIDE A COMPONENT keeps its own size. Diagram node labels, table
+      cells, figure captions, the ClaimFlow demo and the WorkPerks
+      design-system specimens are all left alone. WorkPerks alone runs 27
+      distinct sizes and most of them are load-bearing: a diagram label at
+      11.2px is sized to fit its node, and a table cell at 13px to fit its
+      column. Collapsing those would reflow diagrams and tables, and the
+      brief asks for layout and component structure to be preserved.
+
+      So this file names GENERIC narrative classes only — .t-h2, .prose,
+      .t-label and the like. Anything with a page prefix (.vd-, .wp-, .vy-,
+      .cf__) is component-internal by construction and is not referenced
+      here. That is the line, and it is worth keeping: a rule added here with
+      a page prefix on it is a rule in the wrong file.
+   ========================================================================= */
+
+:root{
+  --ct-l:clamp(1.375rem, 1.1rem + 0.5vw, 1.625rem);
+  --ct-m:1.0625rem;
+  --ct-s:0.75rem;
+}
+
+/* ---- L · section headings ---------------------------------------------
+   Prominent but restrained, and all heading levels share the step — which is
+   the point of a three-size scale. They stay distinguishable by their
+   position and their spacing, not by a size apiece.
+
+   The .okr-* entries are team-okrs' own section headings: the five focus
+   area names, the Strategic Intent heading and the closing statement. They
+   carry a page prefix but they are narrative, not component-internal, which
+   is the one place that distinction needed judgement rather than a rule. */
+.case__main .t-h2,
+.case__main .t-h3,
+.case__main .t-h4,
+.case__main h2,
+.case__main h3,
+.t-h2,
+.okr-head__t,
+.okr-area__t{
+  font-size:var(--ct-l);
+  font-weight:600;
+  line-height:1.25;
+  letter-spacing:var(--track-heading);
+}
+
+/* ---- M · body ---------------------------------------------------------
+   A good step down from the heading and lighter with it, on the roomier
+   leading the reference uses. 1.6 rather than the site's 1.55: at 17px that
+   is about a pixel more between lines, and it is what makes a long case
+   study read as comfortably as the reference does. */
+/* .lede-hero__lede is team-okrs' hero paragraph. It was two paragraphs at
+   two sizes until 4 Dec 2026; naming both here is what first made them one
+   size, and they were then merged into one element. */
+.case__main .prose,
+.case__main .case__lede,
+.case__main .note,
+.case__main .case__fact b,
+.prose,
+.lede-hero__lede,
+.okr-area__f{
+  font-size:var(--ct-m);
+  font-weight:400;
+  line-height:1.6;
+}
+
+/* ---- S · labels -------------------------------------------------------
+   Eyebrows and metadata keys. Medium rather than regular, because at 12px
+   and tracked out the lighter weight goes thin on a dark ground. */
+.case__main .t-label,
+.case__main .section__eyebrow,
+.case__main .case__fact span,
+.t-label,
+.section__eyebrow{
+  font-size:var(--ct-s);
+  font-weight:500;
+}
+
+
+/* ---- What is NOT swept up on team-okrs ---------------------------------
+   The hero title keeps its own step, as it does on the three case studies:
+   it is the masthead, not a section heading.
+
+   Component-internal type is left alone for the same reason it is on the
+   Work pages — the three challenge columns, the four Beyond-the-numbers
+   columns, the metric figures and their tier tags, the framework diagram's
+   node labels and the five OKR sheet tiles. Those sizes are sized to the box
+   they sit in. The metric figures in particular are the page's expressive
+   moment and collapsing them to a 26px heading step would flatten the one
+   thing the section exists to show.
+
+   So this file touches the narrative spine and stops. */
+
+
+/* ===========================================================================
+   TEAM OKRS — one type scale and one gap, for the whole page.
+
+   Scoped to .okrtype, a body class carried by /designops/team-okrs/ alone,
+   so none of this reaches the three Work case studies that share this file.
+
+   Rewritten 4 Dec 2026. The previous version grew by patching and ended up
+   with a selector list whose closing brace had been edited away, so every
+   block inherited a 16px bottom margin it was never meant to have and the
+   margin-reset below it never applied at all. Measured before the rewrite:
+   16 distinct size/weight pairs, body split between 19px and 15px, headings
+   across 24.8 / 20 / 19 / 16px, and a 128px gap where 48px was intended.
+
+   WHAT IS CONSISTENT NOW
+
+   Four roles, three sizes, three weights. Nothing on the page sits outside
+   them — the exemption for "component-internal" type that the Work case
+   studies keep does NOT apply here, because this page was asked to be
+   consistent throughout and that exemption was what made it inconsistent.
+
+     SECTION HEADING   --ct-l  24.8px  600   the seven section labels
+     SUB-HEADING       --ct-m  19px    500   anything titling a box or item
+     BODY              --ct-m  19px    400   every paragraph, every list item
+     LABEL             --ct-s  12px    500   eyebrow type, chips, index marks
+
+   THE GAP IS OWNED BY ONE RULE. Every block margin is zero and .section is a
+   grid whose row-gap is the only distance between blocks. Section-to-section
+   is the same number, half of it as padding at each end, so a sub-block and
+   a whole section sit exactly as far apart.
+   ========================================================================= */
+
+.okrtype{ --ct-m:1.1875rem; }
+
+
+/* ---- One measure --------------------------------------------------------
+   Every narrative block starts and ends on the same two pixels as the chip
+   row at the top. Not widened: anything bounded by a grid column rather than
+   by a reading measure — the three challenge boxes, the four Beyond boxes,
+   and .okr-area__f, which sits in the middle column of a three-column row. */
+.okrtype .okr-head,
+.okrtype .okr-say,
+.okrtype .prose,
+.okrtype .lede-hero__lede{
+  max-width:none;
+  max-inline-size:none;
+}
+
+
+/* ---- SECTION HEADING ----------------------------------------------------
+   The short label is the heading. It takes the heading's own treatment —
+   display face, sentence case, heading tracking — rather than staying label
+   type, because a 24.8px uppercase string tracked out at 0.1em is a
+   different object altogether. */
+.okrtype .section__eyebrow,
+/* The five focus-area names sit at the section-heading step too. They are
+   the main items of section 03 and were asked to match "The problem", "The
+   challenge" and the rest. */
+.okrtype .okr-area__t{
+  font-family:var(--font-display);
+  font-size:var(--ct-l);
+  font-weight:600;
+  line-height:1.25;
+  letter-spacing:var(--track-heading);
+  text-transform:none;
+  color:var(--text-primary);
+}
+
+/* ---- SUB-HEADING --------------------------------------------------------
+   Everything that titles a box or an item: the five focus areas, the three
+   challenge boxes, the four Beyond boxes, the sheet's own name and each
+   metric's key. One size, one weight, distinguished from body by weight
+   alone — which is what a three-size scale leaves you, and it is enough. */
+.okrtype .okr-chal__t,
+.okrtype .bey__t,
+.okrtype .imp__k{
+  font-family:var(--font-display);
+  font-size:var(--ct-m);
+  font-weight:500;
+  line-height:1.35;
+  letter-spacing:var(--track-heading);
+  text-transform:none;
+  color:var(--text-primary);
+}
+
+/* ---- BODY ---------------------------------------------------------------
+   Every paragraph on the page, including the sentences that used to be
+   headings and the ones inside boxes, which were at 15px and are the reason
+   the page read as two different body sizes. */
+.okrtype .prose,
+.okrtype .lede-hero__lede,
+.okrtype .t-h2,
+.okrtype .okr-head__t,
+.okrtype .okr-area__f,
+.okrtype .okr-chal__v,
+.okrtype .bey__v,
+.okrtype .imp__v,
+.okrtype .imp__note,
+.okrtype .okr-sheet__sv,
+.okrtype .okr-sheet__scope,
+.okrtype .okr-sheet__krs > li{
+  font-family:var(--font-body);
+  font-size:var(--ct-m);
+  font-weight:400;
+  line-height:1.6;
+  letter-spacing:var(--track-body);
+  color:var(--text-secondary);
+}
+.okrtype .t-h2,
+.okrtype .okr-head__t{ font-family:var(--font-body); }
+
+/* ---- LABEL --------------------------------------------------------------
+   Eyebrow type, chips, the quarter keys, the tier tags, and the index marks
+   on the numbered sets. Those last were 40 / 36 / 24px — three sizes for the
+   same job — and are markers rather than figures, so they come down here. */
+/* :not(.section__eyebrow) matters. A section heading's markup is
+   `class="t-label section__eyebrow"` — it carries BOTH — and this rule sits
+   later in the file at the same specificity, so without the exclusion it
+   wins and every section heading renders at 12px. Measured exactly that
+   before the exclusion went in. */
+.okrtype .t-label:not(.section__eyebrow),
+.okrtype .chip,
+.okrtype .okr-sheet__sk,
+.okrtype .okr-sheet__qk,
+.okrtype .okr-sheet__bk,
+.okrtype .imp__tier,
+.okrtype .okr-chal__n,
+.okrtype .bey__n,
+.okrtype .okr-area__n{
+  font-family:var(--font-label);
+  font-size:var(--ct-s);
+  font-weight:500;
+  line-height:1.2;
+  letter-spacing:var(--track-label);
+  color:var(--text-tertiary);
+}
+.okrtype .okr-area__n,
+.okrtype .okr-chal__n,
+.okrtype .bey__n{ font-variant-numeric:tabular-nums; }
+
+/* The four metric figures. They were 56px at three different weights with a
+   34.7px arrow and a 22.4px unit beside them — five values for one object.
+   They take the heading step so the page holds three sizes end to end. */
+.okrtype .imp__n,
+.okrtype .imp__from,
+.okrtype .imp__to{
+  font-size:var(--ct-l);
+  font-weight:600;
+  line-height:1.2;
+}
+.okrtype .imp__from{ color:var(--text-tertiary); font-weight:400; }
+.okrtype .imp__arrow,
+.okrtype .imp__unit{ font-size:var(--ct-s); font-weight:500; }
+
+
+/* ---- THE GAP, owned by one rule ----------------------------------------
+   Children of a section are spaced by its row-gap and by nothing else. Every
+   margin those children carry is zeroed first, because a margin and a gap
+   both apply and the sum is what produced 128px where 48 was intended. */
+.okrtype .section{
+  display:grid;
+  gap:var(--step-12);
+  padding-block:var(--step-6);
+}
+.okrtype .section > *{
+  margin-block:0;
+}
+/* The one gap that lives INSIDE a block: a heading and its own first line.
+   Everything below that sits on line spacing alone. */
+.okrtype .okr-head,
+.okrtype .okr-say{ gap:0; }
+.okrtype .okr-head .section__eyebrow{ margin-block-end:var(--step-4); }
+.okrtype .prose + .prose{ margin-top:0; }
+/* A head followed by more running text is one continuous passage — "The
+   strategic intent", its first line, and the two paragraphs under it are one
+   block that happens to be written as two elements. They are both children
+   of the section, so the 48px row-gap lands between them and a margin reset
+   cannot reach it; the gap is cancelled instead.
+
+   :has is doing the work. Unsupported, the two simply sit 48px apart, which
+   is the page's own rhythm — a soft failure, not a broken layout. */
+.okrtype .okr-head:has(+ .okr-say) + .okr-say{
+  margin-block-start:calc(var(--step-12) * -1);
+}
+
+
+/* ---- The five focus areas, on the page's own rhythm --------------------
+   .okr-area carries 40px of top padding and a hairline above it from
+   okr.css, which is how the five are divided from each other when they are
+   tiles. Inside a section that already spaces its blocks by 48px, that put
+   88px between "The framework" and the first area — nearly twice the gap
+   every other heading has to its content.
+
+   The padding and the rules go; the areas are separated by the same 48px
+   the rest of the page uses, and the first one starts where any other block
+   after a heading would. */
+.okrtype .okr-areas{
+  display:grid;
+  gap:var(--step-12);
+}
+.okrtype .okr-area{
+  padding-block:0;
+  border-block-start:0;
+  border-block-end:0;
+}
+
+/* ---- The two numbered sets, as boxes ------------------------------------
+   The three challenges and the four Beyond points share one box: one border,
+   one radius, one padding, so the two sets are the same object rather than
+   two treatments of it. The hairlines they used to be divided by go with the
+   change — a bordered box with a rule across its top edge has a seam. */
+.okrtype .okr-chal,
+.okrtype .bey__list{
+  display:grid;
+  gap:var(--step-5);
+  /* NOTE for anyone measuring this page: a gap here will read 60px rather
+     than 48 while the block after it has not been revealed yet. The reveal
+     animation holds an element 12px low until it enters the viewport, so a
+     scripted measurement that does not force reveals first sees the offset,
+     not the layout. Confirmed by the class list: the block measuring short
+     is the one without .is-in. There is nothing to fix. */
+  align-content:start;
+}
+.okrtype .okr-chal__i,
+.okrtype .bey__i{
+  border:1px solid color-mix(in srgb, var(--text-primary) 17%, transparent);
+  border-radius:var(--radius-lg);
+  padding:var(--step-6);
+  gap:var(--step-3);
+}
+@media (min-width:52rem){
+  .okrtype .okr-chal{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+}
+@media (min-width:60rem){
+  .okrtype .bey__list{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+}
+@media (min-width:46rem) and (max-width:59.99rem){
+  .okrtype .bey__list{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+}
+
+
+/* ===========================================================================
+   BEYOND THE NUMBERS — four intentions, in the page's own colours.
+
+   It was four identical grey outlines: one border colour, one grey index,
+   nothing to tell them apart or to tie them to the rest of the page. The
+   colour here is not new — each card takes the accent of the focus area at
+   the matching position above it (01 lime, 02 orange, 03 lavender, 04
+   cobalt), so the closing row reads as a reprise of the five panels rather
+   than as decoration invented for the ending. The pairs come from tokens.css
+   and their ground/ink contrast is already solved there.
+
+   STATIC BY DESIGN. No hover lift, no sibling dimming, no transitions —
+   those were asked for and rejected on the three rebuilt WorkPerks diagrams,
+   and the same reasoning holds here: these are four statements to read, not
+   four controls to operate. Nothing in this block responds to a pointer.
+
+   The construction is the document card's, reused: an accent ground at low
+   percentage, an accent border a few steps up from it, and one solid accent
+   object carrying ink from the same pair. Two devices, three places. The
+   type does not change — the title is still the sub-heading role and the
+   line under it is still body, so the page's three sizes and three weights
+   are untouched.
+   ========================================================================= */
+.okrtype .bey__i{
+  background:color-mix(in srgb, var(--band-bg) 10%, transparent);
+  border-color:color-mix(in srgb, var(--band-bg) 42%, transparent);
+}
+
+/* The index was 2.25rem of weight-300 grey — a fourth size and a fourth
+   weight, both outside the page's scale. It is a solid accent disc now: the
+   numeral sits at label size inside it, so the colour does the work the
+   size was doing and the scale stays at three. */
+.okrtype .bey__n{
+  justify-self:start;
+  display:grid;
+  place-items:center;
+  inline-size:2rem;
+  block-size:2rem;
+  border-radius:999px;
+  background:var(--band-bg);
+  color:var(--band-ink);
+  font-size:var(--ct-s);
+  font-weight:500;
+  letter-spacing:var(--track-label);
+  line-height:1;
+}
+
+/* A short accent keyline under the title, so the disc at the top and the
+   title below it are visibly the same card rather than two stacked things.
+   Decorative only — it carries no meaning the text does not already. */
+/* The 22rem cap from okr.css stays. It does not bind at four columns — the
+   card's inner width is about 300px there — but below 46rem the list is a
+   single column and the cap is the only thing keeping a card from setting
+   75-character lines. Removing it looked free and was not. */
+.okrtype .bey__t::after{
+  content:"";
+  display:block;
+  inline-size:1.75rem;
+  block-size:2px;
+  border-radius:2px;
+  background:var(--band-bg);
+  margin-block-start:var(--step-3);
+}
+
+
+/* ===========================================================================
+   AREA 01 — the OKR sheet, set as type.
+
+   The other four areas are still a tile beside their text: a 576x1010
+   portrait PNG scaled into a 15rem column, where the type inside it is shape
+   rather than text and the tile is a pointer to the full-resolution file.
+
+   This one is the sheet's own content, transcribed and laid out. It runs the
+   full width under its heading instead of sitting in that 15rem column,
+   because the sheet is three quarters of key results and three quarters read
+   side by side. Nothing here is a redesign of the OKRs — the words are the
+   sheet's, in the sheet's order, and the original is linked at the foot of
+   the block and still opens in the lightbox.
+   ========================================================================= */
+/* One column, so the heading, the sub-heading and the sheet all run the full
+   measure of the panel. The two-column grid the other four areas use exists
+   to stand a tile beside their text; this one has no tile beside it. */
+.okrtype .okr-area--wide{
+  display:block;
+}
+/* The index is inside the heading now, so it inherits its size and weight
+   and only needs the space after it and a quieter ink. */
+.okrtype .okr-area--wide .okr-area__n{
+  font-family:inherit;
+  font-size:inherit;
+  font-weight:inherit;
+  letter-spacing:inherit;
+  line-height:inherit;
+  color:var(--text-tertiary);
+  margin-inline-end:0.6em;
+  font-variant-numeric:tabular-nums;
+}
+.okrtype .okr-area--wide .okr-area__f{ max-inline-size:none; }
+
+.okr-sheet{
+  border:1px solid color-mix(in srgb, var(--text-primary) 17%, transparent);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  display:grid;
+}
+
+
+/* The two streams, side by side — they are a pair on the sheet too. */
+.okr-sheet__streams{
+  display:grid;
+  border-block-end:1px solid color-mix(in srgb, var(--text-primary) 12%, transparent);
+}
+@media (min-width:46rem){
+  .okr-sheet__streams{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .okr-sheet__stream + .okr-sheet__stream{
+    border-inline-start:1px solid color-mix(in srgb, var(--text-primary) 12%, transparent);
+  }
+}
+.okr-sheet__stream{ padding:var(--step-6); }
+.okr-sheet__stream + .okr-sheet__stream{
+  border-block-start:1px solid color-mix(in srgb, var(--text-primary) 12%, transparent);
+}
+@media (min-width:46rem){
+  .okr-sheet__stream + .okr-sheet__stream{ border-block-start:0; }
+}
+.okr-sheet__sk{
+  margin:0 0 var(--step-2);
+  font-family:var(--font-label);
+  font-size:var(--ct-s);
+  font-weight:500;
+  letter-spacing:var(--track-label);
+  text-transform:uppercase;
+  color:var(--text-tertiary);
+}
+.okr-sheet__sv{
+  margin:0; font-size:var(--ct-m); line-height:1.6; color:var(--text-secondary);
+}
+
+/* THE OBJECTIVE BLOCK. The padding is on the block, not on the paragraph.
+   It used to sit on .okr-sheet__scope alone, which left the "Objective"
+   heading above it as the one thing in the panel with no inset: flush to the
+   panel edge while BUILDING, IMPLEMENTATION and every Q_ KEY RESULT were
+   indented by step-6. The heading now shares the block's padding, so all
+   three keys in the panel start on the same vertical.
+
+   The seam is the block's too, for the same reason — on the paragraph it
+   drew inside the padding and read as a rule through the box. */
+.okr-sheet__block{
+  padding:var(--step-6);
+  border-block-end:1px solid color-mix(in srgb, var(--text-primary) 12%, transparent);
+}
+/* Same key as the streams' — ct-s / 500 / uppercase / tertiary — set in the
+   LABEL role above. All that is here is the distance to its own paragraph,
+   which matches .okr-sheet__sk over .okr-sheet__sv. */
+.okr-sheet__bk{ margin:0 0 var(--step-2); text-transform:uppercase; }
+.okr-sheet__scope{
+  margin:0;
+  font-size:var(--ct-m); line-height:1.6;
+  color:var(--text-secondary);
+}
+
+/* The three quarters, across. This is the whole reason the block is wide. */
+.okr-sheet__qs{ display:grid; }
+@media (min-width:60rem){
+  .okr-sheet__qs{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+  .okr-sheet__q + .okr-sheet__q{
+    border-inline-start:1px solid color-mix(in srgb, var(--text-primary) 12%, transparent);
+    border-block-start:0;
+  }
+}
+.okr-sheet__q{ padding:var(--step-6); }
+.okr-sheet__q + .okr-sheet__q{
+  border-block-start:1px solid color-mix(in srgb, var(--text-primary) 12%, transparent);
+}
+.okr-sheet__qk{
+  margin:0 0 var(--step-4);
+  font-family:var(--font-label);
+  font-size:var(--ct-s);
+  font-weight:500;
+  letter-spacing:var(--track-label);
+  text-transform:uppercase;
+  color:var(--text-tertiary);
+}
+/* Numbered, because the sheet numbers them — Key Result 1, 2, 3. The marker
+   carries that so the text does not have to repeat it eight times. */
+.okr-sheet__krs{
+  margin:0; padding:0; list-style:none;
+  display:grid; gap:var(--step-4);
+  counter-reset:kr;
+}
+/* A HANGING NUMBER, NOT A GRID. This was display:grid with a 1.4rem column
+   for the counter and minmax(0,1fr) for the text, which is wrong for the
+   content: a key result is written "<b>Title</b> - description", and a grid
+   container blockifies every in-flow child. The <b> became one grid item and
+   the text after it became a SECOND, anonymous one, so the description wrapped
+   onto the next row and landed in the 1.4rem counter column — one word per
+   line, for 17 of the 38 key results. It hit exactly the three sheets whose
+   items are written with a bold lead-in: 02, 04 and 05.
+
+   Position the counter instead and leave the li a block box, so the bold
+   lead-in and its description stay one run of inline text. */
+.okr-sheet__krs > li{
+  counter-increment:kr;
+  position:relative;
+  padding-inline-start:calc(1.4rem + var(--step-3));
+  font-size:var(--ct-m); line-height:1.55;
+  color:var(--text-secondary);
+}
+.okr-sheet__krs > li::before{
+  content:counter(kr);
+  position:absolute;
+  inset-inline-start:0;
+  inset-block-start:0.22em;
+  font-family:var(--font-label);
+  font-size:var(--ct-s);
+  color:var(--text-tertiary);
+  font-variant-numeric:tabular-nums;
+}
+/* The lead-in reads as a title without adding a fourth weight to the page:
+   500 is the sub-heading weight already in the scale, and UA bold would be
+   700. */
+.okr-sheet__krs b{
+  font-weight:500;
+  color:var(--text-primary);
+}
+
+/* The band that used to sit at the foot of the sheet was replaced by the
+   document card further down this file on 5 Dec 2026. .okr-sheet__src,
+   .okr-sheet__srct and .okr-sheet__arrow have no markup left and are gone
+   with it. */
+
+
+/* ---- Area 01, as a light panel -----------------------------------------
+   White ground, black type, for the whole of area 01 — number, title,
+   sub-heading and the sheet beneath them.
+
+   It works by redefining the ink tokens ON THE PANEL rather than restating
+   a colour on every rule inside it. Every type rule in this file resolves
+   its colour through --text-primary / --text-secondary / --text-tertiary,
+   and the sheet's own hairlines are color-mixed against --text-primary, so
+   inverting those four leaves flips the whole subtree — type, borders and
+   all — with nothing else to touch. The same mechanism pins the ClaimFlow
+   demo to its own face on the Vidal case study.
+
+   The values are the site's own ramp read from the other end: --ink-0 is the
+   page's near-black and --ink-100 its warm ivory, so this is the palette
+   inverted rather than a second palette introduced. */
+/* THE PANEL IS THE SHEET, not the whole area. The heading and the objective
+   line sit OUTSIDE it, on the dark page, directly under the framework text —
+   which is where they were before the panel went in, and where they read as
+   part of the page's own narrative rather than as a caption on a document.
+
+   Everything below the heading is the document, and that is what is light. */
+.okrtype .okr-area--wide .okr-area__body{
+  margin-block-end:var(--step-6);
+}
+.okrtype .okr-area--wide .okr-sheet{
+  --text-primary:var(--ink-0);
+  --text-secondary:var(--ink-40);
+  /* NOT --ink-50, which is the tertiary everywhere else on the site. On this
+     ivory ground it measures 4.14:1 — under AA — and the labels it carries
+     are 12px uppercase, which is exactly the type that needs the ratio most.
+     #6B655B measures 5.40:1 and still reads as a step quieter than the
+     secondary above it. The dark page keeps --ink-50; only the panel that
+     inverted the ramp needed the correction. */
+  --text-tertiary:#6B655B;
+  background:var(--ink-100);
+  color:var(--ink-0);
+  border:0;
+  border-radius:var(--radius-lg);
+  /* The padding is a variable because the band at the foot has to cancel it
+     exactly to bleed to the panel's edges. One number, read in both places,
+     so they cannot drift apart. */
+  --pad:var(--step-8);
+  padding:var(--pad);
+  /* Already on .okr-sheet, restated because the band below depends on it:
+     it is what clips the band's square corners to the panel's round ones. */
+  overflow:hidden;
+}
+@media (min-width:60rem){
+  .okrtype .okr-area--wide .okr-sheet{ --pad:var(--step-10); }
+}
+/* THE SEAMS. Inside the panel these had been zeroed, which left the streams,
+   the objective and the quarters running together with nothing between them
+   — and the vertical rules that were left read as stray marks because there
+   were no horizontals for them to belong to.
+
+   One colour for every seam, horizontal and vertical, mixed against the
+   panel's own near-black so it is a hairline on ivory rather than an ivory
+   hairline inherited from the dark page, which is why they were invisible. */
+.okrtype .okr-area--wide .okr-sheet{ --seam:1px solid color-mix(in srgb, var(--ink-0) 16%, transparent); }
+.okrtype .okr-area--wide .okr-sheet__streams,
+.okrtype .okr-area--wide .okr-sheet__block{
+  border-block-end:var(--seam);
+}
+.okrtype .okr-area--wide .okr-sheet__stream + .okr-sheet__stream,
+.okrtype .okr-area--wide .okr-sheet__q + .okr-sheet__q{
+  border-inline-start:var(--seam);
+}
+@media (max-width:59.99rem){
+  .okrtype .okr-area--wide .okr-sheet__q + .okr-sheet__q{
+    border-inline-start:0;
+    border-block-start:var(--seam);
+  }
+}
+@media (max-width:45.99rem){
+  .okrtype .okr-area--wide .okr-sheet__stream + .okr-sheet__stream{
+    border-inline-start:0;
+    border-block-start:var(--seam);
+  }
+}
+/* ---- The five accents ---------------------------------------------------
+   One per focus area, in the order the Strategy index uses them, so the five
+   panels are keyed to the five rows on /designops/ that link here. Each pair
+   is defined in tokens.css, so the ground and the ink on it are the site's
+   own and their contrast is already solved. */
+.okr-area--lime,     .bey__i--lime    { --band-bg:var(--t-lime-bg);     --band-ink:var(--t-lime-ink); }
+.okr-area--orange,   .bey__i--orange  { --band-bg:var(--t-orange-bg);   --band-ink:var(--t-orange-ink); }
+.okr-area--lavender, .bey__i--lavender{ --band-bg:var(--t-lavender-bg); --band-ink:var(--t-lavender-ink); }
+.okr-area--cobalt,   .bey__i--cobalt  { --band-bg:var(--t-cobalt-bg);   --band-ink:var(--t-cobalt-ink); }
+.okr-area--pink      { --band-bg:var(--t-pink-bg);     --band-ink:var(--t-pink-ink); }
+
+
+/* ---- Streams and quarters, however many there are ----------------------
+   The five sheets are not the same shape: two have two streams and three
+   have three, and the quarters run Q1-Q2, Q1-Q3 or Q1-Q4 depending on the
+   sheet. The count is carried as a modifier and read as --cols, so one rule
+   lays out all of them and a sheet with a different shape needs no new CSS.
+
+   Quarters fold to two columns in the middle of the range rather than going
+   straight from four to one — four columns of key results at 1024 would be
+   about 18 characters a line. */
+.okr-sheet__streams--2{ --cols:2; }
+.okr-sheet__streams--3{ --cols:3; }
+@media (min-width:46rem){
+  .okr-sheet__streams{ grid-template-columns:repeat(var(--cols,2), minmax(0,1fr)); }
+}
+
+.okr-sheet__qs--2{ --cols:2; }
+.okr-sheet__qs--3{ --cols:3; }
+.okr-sheet__qs--4{ --cols:4; }
+@media (min-width:60rem){
+  .okr-sheet__qs{ grid-template-columns:repeat(var(--cols,3), minmax(0,1fr)); }
+}
+/* A FOUR-quarter sheet needs more room than a three. Measured at 1024, four
+   columns left about 150px of text apiece — roughly fifteen characters a
+   line at 19px, which is a column of word fragments. So four only happens
+   above 1200px; below that a four-quarter sheet falls to two and the
+   quarters wrap in pairs. Three-quarter sheets are unaffected. */
+@media (min-width:60rem) and (max-width:74.99rem){
+  .okr-sheet__qs--4{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+}
+/* Two across — whether that is a 4-quarter sheet below 1200 or any sheet in
+   the middle of the range — needs its seams drawn by position rather than by
+   "every one after the first". */
+@media (min-width:46rem) and (max-width:59.99rem){
+  .okr-sheet__qs{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+}
+@media (min-width:46rem){
+  .okrtype .okr-area--wide .okr-sheet__qs--4 .okr-sheet__q:nth-child(2n+1),
+  .okr-sheet__qs:not(.okr-sheet__qs--4) .okr-sheet__q:nth-child(2n+1){
+    border-inline-start:0;
+  }
+}
+@media (min-width:46rem) and (max-width:74.99rem){
+  .okrtype .okr-area--wide .okr-sheet__qs--4 .okr-sheet__q:nth-child(2n){
+    border-inline-start:var(--seam);
+  }
+  .okrtype .okr-area--wide .okr-sheet__qs--4 .okr-sheet__q:nth-child(n+3){
+    border-block-start:var(--seam);
+  }
+}
+@media (min-width:75rem){
+  .okrtype .okr-area--wide .okr-sheet__qs--4 .okr-sheet__q + .okr-sheet__q{
+    border-inline-start:var(--seam);
+    border-block-start:0;
+  }
+}
+
+
+
+/* ===========================================================================
+   THE SOURCE DOCUMENT, AS A CARD
+
+   Replaced the full-bleed accent band on 5 Dec 2026. The band said "there is
+   a link here"; the card says "there is a DOCUMENT here" — a paper stack you
+   can see, the sheet's name, and one action. On a page whose argument is
+   that these are the original planning sheets published as written, showing
+   the artefact makes that case better than a label does.
+
+   The whole card is one <a>. It carries .okr-tile for the lightbox hooks and
+   nothing else from it, so the tile's pale plate, its border and the "↗" it
+   paints in a corner on hover are all turned off below — with that last one
+   on, the card showed two arrows.
+
+   THE ACCENT is per area and comes from --band-bg / --band-ink, which the
+   five .okr-area--* modifiers set. It is spent only on the action, so the
+   colour still keys each panel to its row on the Strategy index without a
+   block of it at the foot of every panel.
+   ========================================================================= */
+.okrtype .okr-area--wide .okr-doc{
+  display:flex; align-items:center; gap:var(--step-8);
+  margin-block-start:var(--step-8);
+  padding:var(--step-6);
+  /* A very light wash of the area's own accent, so the card lifts off the
+     ivory panel and is keyed to the same colour as its action. 14% is low
+     enough that the ground stays near-white and the type on it keeps the
+     panel's contrast; the border takes a little more of the same colour so
+     the card reads as one object rather than a tint inside a grey outline. */
+  background:color-mix(in srgb, var(--band-bg) 14%, transparent);
+  border:1px solid color-mix(in srgb, var(--band-bg) 48%, transparent);
+  border-radius:var(--radius-lg);
+  text-decoration:none;
+  color:var(--text-primary);
+  overflow:visible;
+  transition:background-color var(--duration-base) var(--ease-smooth),
+             border-color var(--duration-base) var(--ease-smooth);
+}
+.okrtype .okr-area--wide .okr-doc::after{ content:none; }
+.okrtype .okr-area--wide .okr-doc:hover,
+.okrtype .okr-area--wide .okr-doc:focus-visible{
+  background:color-mix(in srgb, var(--band-bg) 22%, transparent);
+  border-color:color-mix(in srgb, var(--band-bg) 70%, transparent);
+}
+
+/* The stack. Two empty sheets behind the real one, each turned a little, so
+   the card reads as a document of some length rather than one page. */
+.okrtype .okr-area--wide .okr-doc__stack{
+  position:relative; flex:none;
+  inline-size:5.5rem; aspect-ratio:576 / 1010;
+}
+.okrtype .okr-area--wide .okr-doc__stack::before,
+.okrtype .okr-area--wide .okr-doc__stack::after{
+  content:""; position:absolute; inset:0;
+  border:1px solid color-mix(in srgb, var(--ink-0) 18%, transparent);
+  border-radius:var(--radius-sm);
+  background:#fff;
+}
+.okrtype .okr-area--wide .okr-doc__stack::before{ transform:translate(7px, 7px) rotate(2.2deg); }
+.okrtype .okr-area--wide .okr-doc__stack::after{ transform:translate(3.5px, 3.5px) rotate(1deg); }
+.okrtype .okr-area--wide .okr-doc__stack img{
+  position:relative; z-index:1;
+  inline-size:100%; block-size:100%;
+  object-fit:cover; object-position:top center;
+  border:1px solid color-mix(in srgb, var(--ink-0) 22%, transparent);
+  border-radius:var(--radius-sm);
+  background:#fff;
+  box-shadow:0 6px 18px -10px rgba(0,0,0,.45);
+}
+
+.okrtype .okr-area--wide .okr-doc__meta{ display:grid; gap:var(--step-2); min-inline-size:0; }
+.okrtype .okr-area--wide .okr-doc__k{
+  font-family:var(--font-label); font-size:var(--ct-s); font-weight:500;
+  letter-spacing:var(--track-label); text-transform:uppercase;
+  color:var(--text-tertiary);
+}
+/* The same words the area's own heading carries, so the card names the
+   document the section is about rather than a second thing. */
+.okrtype .okr-area--wide .okr-doc__t{
+  font-family:var(--font-display); font-size:var(--ct-m); font-weight:500;
+  letter-spacing:var(--track-heading);
+  color:var(--text-primary);
+}
+
+.okrtype .okr-area--wide .okr-doc__go{
+  margin-inline-start:auto; flex:none;
+  display:inline-flex; align-items:center; gap:.6em;
+  padding:.72em 1.15em;
+  border-radius:var(--radius-full);
+  background:var(--band-bg); color:var(--band-ink);
+  font-family:var(--font-label); font-size:var(--ct-s); font-weight:600;
+  letter-spacing:var(--track-label); text-transform:uppercase;
+  transition:filter var(--duration-base) var(--ease-smooth);
+}
+.okrtype .okr-area--wide .okr-doc__go svg{
+  inline-size:.95rem; block-size:.95rem; flex:none;
+  fill:none; stroke:currentColor; stroke-width:1.6;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+.okrtype .okr-area--wide .okr-doc:hover .okr-doc__go,
+.okrtype .okr-area--wide .okr-doc:focus-visible .okr-doc__go{ filter:brightness(1.07); }
+
+/* The card wraps before the action is squeezed against the stack. */
+@media (max-width:46rem){
+  .okrtype .okr-area--wide .okr-doc{ flex-wrap:wrap; gap:var(--step-5); }
+  .okrtype .okr-area--wide .okr-doc__go{ margin-inline-start:0; }
+}

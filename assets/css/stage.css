@@ -4,6 +4,46 @@
    ruler of years that closes it.
    ========================================================================= */
 
+/* ---------- Satoshi. Self-hosted, like every other face on this site. ----
+   Declared HERE rather than in tokens.css because exactly one element uses
+   it — the hero sentence below — and stage.css is loaded by the home page
+   alone. Putting it in tokens.css would make every page on the site parse a
+   face only this one needs.
+
+   Satoshi is Indian Type Foundry's, free from Fontshare under the ITF Free
+   Font License, which permits web embedding. The file is the variable cut,
+   42.6KB, fetched once and committed to assets/fonts/ — nothing on this site
+   requests a font from a third-party host at runtime, and this does not
+   change that.
+   ------------------------------------------------------------------------ */
+@font-face{
+  font-family:"Satoshi"; font-style:normal; font-weight:300 900; font-display:swap;
+  src:url("../fonts/satoshi-variable.woff2") format("woff2");
+}
+
+/* ---------- Satoshi everywhere on this page, except the wordmark --------
+   One face for the whole home page: the greeting, the sentence, the
+   capability row, the four pills, the ruler of years, the nav and the
+   footer. Overriding the three leaf tokens catches all of it at once rather
+   than listing twenty selectors, and it only reaches this page because
+   stage.css is loaded by this page alone.
+
+   These sit at the same specificity as the [data-type] blocks in tokens.css
+   and later in the cascade, so they win. THE CONSEQUENCE IS REAL AND WORTH
+   KNOWING: the Type control's three settings — editorial, serif, mono —
+   no longer change anything on the home page. They still work everywhere
+   else. If the control has to work here again, these three lines are what
+   to remove.
+   ------------------------------------------------------------------------ */
+:root{
+  --font-sans:"Satoshi",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-mono:"Satoshi",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-display:var(--font-sans);
+  --font-body:var(--font-sans);
+  --font-label:var(--font-sans);
+}
+
+
 .stage{
   --wm-w:min(68vw, 62svh);
   --stage-ink:var(--text-tertiary);
@@ -107,7 +147,20 @@
   margin:0;
   display:flex;
   justify-content:center;
-  font-family:var(--font-display);
+  /* PINNED TO INTER TIGHT, and this is not cosmetic.
+
+     The six capitals are invisible but they are what the page MEASURES: the
+     row's width is the budget --wm-w is divided by, the Type tool's
+     selection box is drawn around it, each portal's elbow lands on the
+     letter it belongs to, and the peek columns are computed from its box.
+     The 3.75 divisor below is tuned to ARUSHI in Inter Tight at weight 700.
+
+     Measured: letting this follow --font-display to Satoshi took the mark
+     from 551.6px wide to 565px, and every one of those measurements moved
+     with it. So the face is written out here rather than read from the
+     token the rest of the page now overrides. The cursive on top reads from
+     --font-script and was never affected either way. */
+  font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   font-weight:var(--weight-display);
   /* Tracking lives on the letters, not here, so each one can animate on its
      own clock. --wm-spread is how much airier the resting state is than the
@@ -496,22 +549,122 @@
 @media (min-width:1024px){ .portals-flat{ display:none; } }
 
 /* ---------------------------------------------------------------------------
-   LEDE
+   THE POSITIONING STATEMENT — headline, supporting copy, metadata.
+
+   One centred column in three registers. Centred because the whole stage is:
+   the mark is on the page's axis, the four pills hang off its corners and the
+   elbows are drawn to its letters, so a text block pushed off to one side
+   would be the only asymmetric thing in a symmetric composition and would
+   read as a mistake rather than as art direction. The editorial work is in
+   the type and in the measures, which step inward as the tiers get quieter —
+   48rem, then 38rem, then 30rem — so the block narrows to a point instead of
+   stacking three paragraphs of the same width.
+
+   WHAT IS DOMINANT, AND WHAT IS LARGEST. The mark stays the largest thing on
+   the page and is not touched here: it is sized off --wm-w, it is what the
+   Type tool scales, what the peek columns are measured against and what the
+   elbows land on, and shrinking it to let a headline out-shout it would be a
+   redesign of the stage rather than of its copy. So the headline is the
+   dominant TEXT — the h2 step in the display face and primary ink, roughly a
+   third the size of the mark and about three times the lede it replaces. It
+   is the first thing on this page that is read as a sentence.
    ------------------------------------------------------------------------ */
-.stage__lede{
-  /* 0.766 of the large step: a second ~12.5% off the 0.875 this already
-     carried, so roughly 23% below where the lede started. Still scaled off
-     the token rather than pinned to a size, so it keeps riding the fluid
-     clamp and the Typography control. The measure comes down with it, so the
-     sentence breaks across the same number of lines as before. */
-  max-width:26rem; text-align:center;
-  color:var(--text-secondary);
-  font-size:calc(var(--text-lg) * 0.766); line-height:1.5;
+.stage__say{
+  display:flex; flex-direction:column; align-items:center;
+  /* One gap for the whole block, so the three registers are spaced by the
+     same rhythm the canvas uses and no tier carries its own margin. */
+  gap:var(--step-5);
+  text-align:center;
 }
+
+/* The headline that sat here — "I build products, design organisations and
+   systems that scale." — was removed on 3 Dec 2026, and .stage__head,
+   .stage__line and the min-width:1024px nowrap rule went with it.
+
+   Worth keeping the reason those rules existed, in case a headline ever
+   comes back: it was built as TWO BLOCK SPANS rather than one sentence with
+   a <br>, because a <br> is a hint a line-breaking algorithm may work around
+   and Safari's text-wrap:pretty did exactly that — it rebalanced the heading
+   into three even lines of 17, 20 and 23 characters, overriding the intended
+   break. Chrome's pretty only adjusts the last line, so the bug never showed
+   up in testing there. Two blocks plus nowrap made the line count structural
+   instead of a request. Neither `pretty` nor `balance` is safe on a heading
+   whose breaks are art-directed. */
+
+
+.stage__lede{
+  /* THE MEASURE AND THE SIZE ARE ONE DECISION HERE, set by a line count.
+
+     Two sentences: 105 characters, then 209. The first has to hold ONE line,
+     which at 17px needs about 920px of measure — so 64rem (1024px) carries
+     it with roughly 100px to spare. The second then falls into two lines
+     under it, and the block is three lines in total.
+
+     Both numbers therefore move together. Widening the box without dropping
+     the size, or dropping the size without widening the box, changes where
+     the sentences break — which is the thing being specified.
+
+     17px rather than the 15px this was first set at. 15px left so much slack
+     in a 1024px box that the last line came in at about half the width of
+     the ones above it, which is a worse-looking three lines than a tighter
+     fit. It is still a clear step down from the 21px the lede used to be.
+
+     ~105 characters is past the 45-75 a line is comfortably read at, and
+     that is the cost of holding the first sentence on one line rather than
+     an oversight. The leading is opened to 1.6 to pay some of it back: on a
+     long measure the extra space is what lets the eye find the start of the
+     next line.
+
+     Primary ink. A single hero sentence should not be set in the tone the
+     rest of the site reserves for supporting copy. */
+  max-width:64rem;
+  color:var(--text-primary);
+  font-size:clamp(0.9375rem, 0.78rem + 0.42vw, 1.0625rem); line-height:1.6;
+  text-wrap:pretty;
+}
+
+/* One sentence per block, so the break between them is structural rather
+   than a <br> a wrap algorithm can work around — Safari's text-wrap:pretty
+   was caught doing exactly that to the headline this page used to carry.
+
+   A small space between them, not a full paragraph gap: they are two
+   sentences of one statement, and a margin the size of a blank line would
+   read as two separate paragraphs under the mark. */
+.stage__sent{ display:block; }
+.stage__sent + .stage__sent{ margin-top:var(--step-2); }
+
+/* ---- The capabilities -------------------------------------------------
+   Still .stage__years: stage.js looks for this class first when it measures
+   the bottom of the composition to balance it, and this is still the last
+   line under the mark. What it holds changed, not where it sits.
+
+   A list, because four capabilities are a list — and separated by the middot
+   the rest of the site labels things with rather than by a rule or a chip,
+   so the row stays type and does not become four more boxes on a page that
+   already has four pills.                                                */
 .stage__years{
-  display:flex; align-items:center; justify-content:center; gap:0.6em;
-  margin-top:var(--step-5);
+  display:flex; align-items:center; justify-content:center;
+  /* Wraps on a narrow screen. Without this the four labels set one line about
+     420px wide and push the page sideways, which on a phone takes the
+     navigation off screen with them. The row gap is the tighter of the two:
+     wrapped label type needs less air between lines than between items. */
+  flex-wrap:wrap;
+  gap:var(--step-2) 0.6em;
+  margin:0; padding:0; list-style:none;
   color:var(--text-tertiary);
+}
+.stage__years > li{ display:flex; align-items:center; gap:0.6em; }
+/* The separator belongs to the item before the gap, not between the flex
+   children, so a wrapped line never opens with a stray middot. */
+.stage__years > li:not(:last-child)::after{
+  content:"\00B7";
+  color:var(--text-tertiary);
+  /* Quiet, but not below the ink it separates: at .5 the middot dropped to
+     about 2.8:1 on the page ground, under AA for anything not purely
+     decorative. The list semantics carry the separation for a screen reader
+     either way; this is punctuation that should still be visible to everyone
+     who can see the labels it sits between. */
+  opacity:.7;
 }
 /* ---------------------------------------------------------------------------
    THE ARC — sixteen years on a ruler.
@@ -1207,13 +1360,39 @@
   padding-block:calc(var(--step-4) + var(--stage-drop, 0px) * 2) var(--step-4);
 }
 
-@media (max-height:640px){
+/* ---------------------------------------------------------------------------
+   SHORT VIEWPORTS
+
+   The statement is about 70px taller than the two lines it replaced — it was
+   200px before the headline came down a fifth and the intersection line came
+   out — so the relief it needs is now one step of air and one honest
+   surrender, rather than the four tiers of cuts this used to be.
+
+   Measured rather than assumed: with the smaller headline and the lede at
+   --text-sm, 1440x900, 1366x768, 1280x720 and 1024x768 all fit inside the
+   viewport with air to spare, so nothing here drops a tier or resizes type.
+   If a future edit puts the copy back over budget, the thing to take is air
+   and line count — NOT padding on .stage. stage.js balances the composition
+   by splitting the canvas's spare height above and below it, and the canvas's
+   own padding counts as spare, so padding taken there comes straight back as
+   drop: cutting 32px off .stage was measured making 1280x720 overflow by
+   25px instead of 17. */
+@media (max-height:820px){
+  .home .stage__say{ gap:var(--step-4); }
+}
+
+/* Below about 700px tall there is no arrangement of this composition that is
+   also one screen — the mark alone is 62svh wide and the ruler at the foot is
+   80px — so the stage gives up its fixed height and the page scrolls, which
+   is what it already did at 640. */
+@media (max-height:700px){
   .home .stage{
     height:auto;
     min-height:calc(100svh - var(--nav-height));
     padding-block:var(--step-8) var(--step-10);
   }
   .home .stage__canvas{ padding-block:var(--step-8); }
+  .home .stage__say{ gap:var(--step-5); }
 }
 
 /* ===========================================================================
@@ -1261,11 +1440,14 @@
     animation:stage-pop 520ms var(--ease-out) backwards;
     animation-delay:calc(700ms + var(--i, 0) * 80ms);
   }
+  /* The statement arrives top down, one tier at a time, on the beat the lede
+     used to have on its own. Same 560ms rise and same easing for all four, so
+     it reads as one block assembling rather than as two separate arrivals. */
   .stage:not([data-intro="off"]) .stage__lede{
     animation:stage-rise 560ms var(--ease-out) 900ms backwards;
   }
   .stage:not([data-intro="off"]) .stage__years{
-    animation:stage-rise 560ms var(--ease-out) 990ms backwards;
+    animation:stage-rise 560ms var(--ease-out) 1030ms backwards;
   }
   .stage:not([data-intro="off"]) .portals-flat .portal{
     animation:stage-pop 480ms var(--ease-out) backwards;
@@ -1505,4 +1687,29 @@
     transform:translate(var(--anchor), -50%) rotate(var(--rot,0deg));
     transition:opacity 120ms linear;
   }
+}
+
+
+/* ---------- The tooltip beside the Magic control ------------------------
+   "a little more ME" keeps the Geist Mono it has on every other page. It
+   reads --font-mono, which this page now points at Satoshi, so the stack is
+   written out here to put it back. Scoped to this file, so the control's
+   hint is unchanged everywhere else by construction.
+   ------------------------------------------------------------------------ */
+.magic__hint,
+.magic__say,
+/* The four destinations. .portal covers both the resting label and the
+   duplicate underneath it that rolls up on hover — they are two spans inside
+   the same element — and it covers the .portals-flat row below 1024px, which
+   is the same class again. One selector, all four pills, both states, both
+   layouts.
+
+   .portal__note is the aside that fades in ABOVE a pill while it is being
+   read — "outside the brief", "in progress", "who and how". It sits at
+   opacity 0 the rest of the time, which is why it was easy to miss when the
+   pills were put back to mono and it was not. It is a sibling of .portal,
+   not a child, so it has to be named separately. */
+.portal__note,
+.portal{
+  font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
